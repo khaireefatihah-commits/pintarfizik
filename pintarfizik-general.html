@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pintar Fizik</title>
+  <meta name="theme-color" content="#e8113a">
+  <link rel="manifest" href="#" id="manifest-link">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Boogaloo&display=swap">
+  <style>
+    :root {
+      --rbx-red: #e8113a;
+      --rbx-red-dark: #b80d2d;
+      --rbx-red-light: #ff4d6d;
+      --rbx-blue: #0066ff;
+      --rbx-blue-dark: #0044bb;
+      --rbx-yellow: #ffcc00;
+      --rbx-yellow-dark: #cc9900;
+      --rbx-green: #39d353;
+      --rbx-green-dark: #1fa83a;
+      --rbx-gray: #e8e8e8;
+      --rbx-gray2: #c8c8c8;
+      --rbx-gray3: #a0a0a0;
+      --rbx-dark: #1a1a1a;
+      --rbx-darker: #111;
+      --rbx-white: #ffffff;
+      --rbx-offwhite: #f5f5f5;
+      --rbx-orange: #ff6600;
+      --rbx-purple: #9900cc;
+      --radius: 8px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: #c0392b;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(0, 0, 0, .25) 29px, rgba(0, 0, 0, .25) 30px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(0, 0, 0, .25) 59px, rgba(0, 0, 0, .25) 60px);
+      background-size: 60px 30px;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(135deg, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, .1) 50%, rgba(0, 0, 0, .4) 100%);
+      pointer-events: none;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* PANEL */
+    .rbx-panel {
+      background: var(--rbx-white);
+      border: 3px solid var(--rbx-dark);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 6px 0 var(--rbx-dark), 0 8px 20px rgba(0, 0, 0, .5);
+      color: var(--rbx-dark);
+      overflow: hidden;
+    }
+
+    .rbx-panel-header {
+      background: var(--rbx-red);
+      padding: 14px 20px;
+      border-bottom: 3px solid var(--rbx-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rbx-panel-header h2 {
+      font-family: 'Boogaloo', cursive;
+      font-size: 22px;
+      color: white;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, .4);
+    }
+
+    .rbx-panel-body {
+      padding: 20px;
+    }
+
+    /* BUTTONS */
+    .rbx-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-family: 'Boogaloo', cursive;
+      font-size: 20px;
+      letter-spacing: .5px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: all .1s;
+      white-space: nowrap;
+    }
+
+    .rbx-btn:active {
+      transform: translateY(4px) !important;
+    }
+
+    .rbx-btn-red {
+      background: var(--rbx-red);
+      color: white;
+      border-color: var(--rbx-red-dark);
+      box-shadow: 0 6px 0 var(--rbx-red-dark);
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, .3);
+    }
+
+    .rbx-btn-red:hover {
+      background: var(--rbx-red-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--rbx-red-dark);
+    }
+
+    .rbx-btn-red:active {
+      box-shadow: 0 2px 0 var(--rbx-red-dark);
+    }
+
+    .rbx-btn-blue {
+      background: var(--rbx-blue);
+      color: white;
+      border-color: var(--rbx-blue-dark);
+      box-shadow: 0 6px 0 var(--rbx-blue-dark);
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, .3);
+    }
+
+    .rbx-btn-blue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--rbx-blue-dark);
+    }
+
+    .rbx-btn-blue:active {
+      box-shadow: 0 2px 0 var(--rbx-blue-dark);
+    }
+
+    .rbx-btn-yellow {
+      background: var(--rbx-yellow);
+      color: var(--rbx-dark);
+      border-color: var(--rbx-yellow-dark);
+      box-shadow: 0 6px 0 var(--rbx-yellow-dark);
+      font-weight: 900;
+    }
+
+    .rbx-btn-yellow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--rbx-yellow-dark);
+    }
+
+    .rbx-btn-yellow:active {
+      box-shadow: 0 2px 0 var(--rbx-yellow-dark);
+    }
+
+    .rbx-btn-green {
+      background: var(--rbx-green);
+      color: white;
+      border-color: var(--rbx-green-dark);
+      box-shadow: 0 6px 0 var(--rbx-green-dark);
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, .3);
+    }
+
+    .rbx-btn-green:hover {
+      transform: translateY(-2px);
+    }
+
+    .rbx-btn-green:active {
+      box-shadow: 0 2px 0 var(--rbx-green-dark);
+    }
+
+    .rbx-btn-gray {
+      background: var(--rbx-gray);
+      color: var(--rbx-dark);
+      border-color: var(--rbx-gray3);
+      box-shadow: 0 5px 0 var(--rbx-gray3);
+    }
+
+    .rbx-btn-gray:hover {
+      transform: translateY(-2px);
+      background: var(--rbx-gray2);
+    }
+
+    .rbx-btn-gray:active {
+      box-shadow: 0 2px 0 var(--rbx-gray3);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 16px;
+    }
+
+    .btn-xs {
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    /* INTRO */
+    #screen-intro {
+      align-items: center;
+      justify-content: center;
+      background: var(--rbx-dark);
+      z-index: 50;
+    }
+
+    .intro-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .intro-logo {
+      width: 110px;
+      height: 110px;
+      background: var(--rbx-yellow);
+      border: 4px solid var(--rbx-dark);
+      border-radius: 18px;
+      box-shadow: 0 8px 0 var(--rbx-yellow-dark), 0 12px 40px rgba(0, 0, 0, .6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+      opacity: 0;
+      transform: scale(0.3) rotate(-15deg);
+      transition: opacity .5s ease, transform .5s cubic-bezier(.175, .885, .32, 1.275);
+    }
+
+    .intro-logo.show {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .intro-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(42px, 11vw, 68px);
+      color: var(--rbx-yellow);
+      text-shadow: 4px 4px 0 var(--rbx-dark), 2px 2px 0 var(--rbx-red);
+      letter-spacing: 2px;
+      margin-top: 18px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .5s ease .35s, transform .5s ease .35s;
+    }
+
+    .intro-title.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .6);
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: 8px;
+      opacity: 0;
+      transition: opacity .5s ease .6s;
+    }
+
+    .intro-sub.show {
+      opacity: 1;
+    }
+
+    .intro-tagline {
+      font-size: 15px;
+      color: rgba(255, 255, 255, .85);
+      font-weight: 800;
+      margin-top: 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .4s ease .85s, transform .4s ease .85s;
+    }
+
+    .intro-tagline.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 32px;
+      opacity: 0;
+      transition: opacity .4s ease 1.1s;
+    }
+
+    .intro-dots.show {
+      opacity: 1;
+    }
+
+    .intro-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .25);
+      animation: introPulse 1.2s ease-in-out infinite;
+    }
+
+    .intro-dot:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .intro-dot:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    @keyframes introPulse {
+
+      0%,
+      100% {
+        background: rgba(255, 255, 255, .2);
+        transform: scale(1);
+      }
+
+      50% {
+        background: var(--rbx-yellow);
+        transform: scale(1.3);
+      }
+    }
+
+    /* SPLASH */
+    #screen-splash {
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .rbx-logo-block {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 16px;
+      background: var(--rbx-yellow);
+      border: 4px solid var(--rbx-dark);
+      border-radius: 16px;
+      box-shadow: 0 8px 0 var(--rbx-yellow-dark), 0 10px 30px rgba(0, 0, 0, .5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      animation: rbxFloat 3s ease-in-out infinite;
+    }
+
+    .rbx-game-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(40px, 10vw, 64px);
+      color: var(--rbx-yellow);
+      text-shadow: 4px 4px 0 var(--rbx-dark), 2px 2px 0 var(--rbx-red);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .rbx-game-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .8);
+      margin-top: 6px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .rbx-school-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, .6);
+      border: 3px solid var(--rbx-yellow);
+      border-radius: 50px;
+      padding: 10px 20px;
+      margin: 16px 0 28px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, .5);
+    }
+
+    .rbx-school-tag span {
+      font-size: 13px;
+      color: var(--rbx-yellow);
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .splash-btns {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    /* LOGIN / REGISTER */
+    #screen-login {
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+    }
+
+    .rbx-login-card {
+      width: 100%;
+      max-width: 400px;
+      animation: rbxPop .5s cubic-bezier(.175, .885, .32, 1.275) both;
+    }
+
+    .rbx-input-group {
+      margin-bottom: 16px;
+    }
+
+    .rbx-input-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--rbx-gray3);
+      margin-bottom: 6px;
+    }
+
+    .rbx-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--rbx-offwhite);
+      border: 3px solid var(--rbx-gray2);
+      border-radius: var(--radius);
+      color: var(--rbx-dark);
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      transition: border-color .2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .rbx-input:focus {
+      border-color: var(--rbx-blue);
+      box-shadow: 0 0 0 3px rgba(0, 102, 255, .2);
+    }
+
+    .rbx-input::placeholder {
+      color: var(--rbx-gray3);
+      font-weight: 600;
+    }
+
+    /* SELECT */
+    #screen-select {
+      padding: 0;
+    }
+
+    .rbx-topbar {
+      background: var(--rbx-dark);
+      border-bottom: 3px solid black;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .rbx-topbar-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: 20px;
+      color: var(--rbx-yellow);
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
+    }
+
+    .rbx-player-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .1);
+      border: 2px solid rgba(255, 255, 255, .2);
+      border-radius: 50px;
+      padding: 6px 14px;
+    }
+
+    .rbx-avatar {
+      width: 30px;
+      height: 30px;
+      background: var(--rbx-blue);
+      border: 2px solid white;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .rbx-player-name {
+      font-size: 13px;
+      font-weight: 900;
+      color: white;
+    }
+
+    .rbx-stats-row {
+      background: var(--rbx-darker);
+      border-bottom: 3px solid black;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 57px;
+      z-index: 9;
+    }
+
+    .rbx-stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      border: 2px solid transparent;
+    }
+
+    .rbx-stat-chip.robux {
+      background: rgba(255, 204, 0, .15);
+      border-color: var(--rbx-yellow);
+      color: var(--rbx-yellow);
+    }
+
+    .rbx-stat-chip.streak {
+      background: rgba(255, 102, 0, .15);
+      border-color: var(--rbx-orange);
+      color: var(--rbx-orange);
+    }
+
+    .rbx-stat-chip.badges {
+      background: rgba(153, 0, 204, .15);
+      border-color: var(--rbx-purple);
+      color: #cc44ff;
+    }
+
+    .rbx-select-body {
+      padding: 16px;
+    }
+
+    .rbx-form-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .rbx-form-tab {
+      flex: 1;
+      padding: 13px;
+      background: rgba(0, 0, 0, .5);
+      border: 3px solid rgba(255, 255, 255, .15);
+      border-radius: var(--radius);
+      text-align: center;
+      cursor: pointer;
+      font-family: 'Boogaloo', cursive;
+      font-size: 18px;
+      color: rgba(255, 255, 255, .5);
+      transition: all .15s;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, .4);
+    }
+
+    .rbx-form-tab.active {
+      background: var(--rbx-red);
+      border-color: var(--rbx-red-dark);
+      color: white;
+      box-shadow: 0 4px 0 var(--rbx-red-dark);
+    }
+
+    .rbx-form-tab:not(.active):hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .3);
+      color: white;
+    }
+
+    .rbx-section-label {
+      font-family: 'Boogaloo', cursive;
+      font-size: 16px;
+      color: rgba(255, 255, 255, .7);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rbx-bab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 10px;
+    }
+
+    .rbx-bab-card {
+      background: var(--rbx-white);
+      border: 3px solid var(--rbx-dark);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px;
+      cursor: pointer;
+      transition: all .15s;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 5px 0 var(--rbx-dark);
+      color: var(--rbx-dark);
+    }
+
+    .rbx-bab-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 0 var(--rbx-dark);
+    }
+
+    .rbx-bab-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--rbx-dark);
+    }
+
+    .rbx-bab-card.completed {
+      background: linear-gradient(135deg, #e8fff0, #d0ffe0);
+      border-color: var(--rbx-green-dark);
+    }
+
+    .rbx-bab-card.completed::after {
+      content: '✅';
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 16px;
+    }
+
+    .rbx-bab-card-top {
+      background: var(--rbx-red);
+      margin: -16px -14px 12px;
+      padding: 10px 14px;
+      border-bottom: 3px solid var(--rbx-red-dark);
+    }
+
+    .rbx-bab-card.completed .rbx-bab-card-top {
+      background: var(--rbx-green);
+      border-color: var(--rbx-green-dark);
+    }
+
+    .rbx-bab-num {
+      font-family: 'Boogaloo', cursive;
+      font-size: 22px;
+      color: white;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, .3);
+    }
+
+    .rbx-bab-name {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--rbx-dark);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .rbx-bab-bar {
+      height: 6px;
+      background: var(--rbx-gray2);
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--rbx-gray3);
+    }
+
+    .rbx-bab-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--rbx-blue), var(--rbx-green));
+      border-radius: 3px;
+      transition: width .5s;
+    }
+
+    .rbx-bab-count {
+      font-size: 11px;
+      color: var(--rbx-gray3);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* GAME */
+    #screen-game {
+      padding: 0;
+    }
+
+    .rbx-game-topbar {
+      background: var(--rbx-dark);
+      border-bottom: 3px solid black;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .rbx-game-topbar-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: 16px;
+      color: var(--rbx-yellow);
+      flex: 1;
+    }
+
+    .rbx-lives {
+      display: flex;
+      gap: 3px;
+    }
+
+    .rbx-heart {
+      font-size: 20px;
+      transition: all .3s;
+    }
+
+    .rbx-heart.lost {
+      opacity: .2;
+      filter: grayscale(1);
+      transform: scale(.8);
+    }
+
+    .rbx-game-body {
+      padding: 14px;
+    }
+
+    .rbx-timer-panel {
+      background: var(--rbx-dark);
+      border: 3px solid black;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 0 black;
+    }
+
+    .rbx-timer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .rbx-timer-label {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, .6);
+    }
+
+    .rbx-timer-num {
+      font-family: 'Boogaloo', cursive;
+      font-size: 28px;
+      color: var(--rbx-green);
+      transition: color .3s;
+    }
+
+    .rbx-timer-num.warning {
+      color: var(--rbx-yellow);
+    }
+
+    .rbx-timer-num.danger {
+      color: var(--rbx-red);
+      animation: rbxPulse .4s infinite;
+    }
+
+    .rbx-timer-track {
+      height: 10px;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 5px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, .1);
+    }
+
+    .rbx-timer-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1s linear, background .5s;
+    }
+
+    .rbx-timer-fill.safe {
+      background: linear-gradient(90deg, var(--rbx-green), #88ff88);
+    }
+
+    .rbx-timer-fill.warning {
+      background: linear-gradient(90deg, var(--rbx-yellow), #ffee66);
+    }
+
+    .rbx-timer-fill.danger {
+      background: linear-gradient(90deg, var(--rbx-red), #ff6666);
+    }
+
+    .rbx-progress-panel {
+      background: rgba(0, 0, 0, .5);
+      border: 2px solid rgba(255, 255, 255, .1);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .rbx-progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, .7);
+      margin-bottom: 6px;
+    }
+
+    .rbx-progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, .1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .rbx-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--rbx-red), var(--rbx-yellow));
+      border-radius: 4px;
+      transition: width .5s;
+    }
+
+    .rbx-term-card {
+      background: var(--rbx-white);
+      border: 3px solid var(--rbx-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: 0 5px 0 var(--rbx-dark);
+      animation: rbxSlideIn .3s ease;
+    }
+
+    .rbx-term-header {
+      background: var(--rbx-blue);
+      padding: 10px 16px;
+      border-bottom: 3px solid var(--rbx-blue-dark);
+    }
+
+    .rbx-term-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .8);
+    }
+
+    .rbx-term-body {
+      padding: 14px 16px;
+    }
+
+    .rbx-term-name {
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(18px, 5vw, 26px);
+      color: var(--rbx-dark);
+      line-height: 1.2;
+    }
+
+    .rbx-instruction {
+      font-size: 12px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, .7);
+      margin-bottom: 10px;
+    }
+
+    .rbx-answer-area {
+      min-height: 70px;
+      background: rgba(0, 0, 0, .4);
+      border: 3px dashed rgba(255, 255, 255, .25);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+      margin-bottom: 12px;
+      transition: all .3s;
+    }
+
+    .rbx-answer-area.correct {
+      border-color: var(--rbx-green);
+      background: rgba(57, 211, 83, .1);
+      border-style: solid;
+    }
+
+    .rbx-answer-area.wrong {
+      border-color: var(--rbx-red);
+      background: rgba(232, 17, 58, .1);
+      border-style: solid;
+      animation: rbxShake .4s ease;
+    }
+
+    .rbx-phrase-tile {
+      padding: 10px 16px;
+      background: var(--rbx-white);
+      border: 3px solid var(--rbx-dark);
+      border-radius: var(--radius);
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--rbx-dark);
+      cursor: pointer;
+      transition: all .12s;
+      user-select: none;
+      box-shadow: 0 4px 0 var(--rbx-dark);
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .rbx-phrase-tile:hover {
+      background: var(--rbx-gray);
+      transform: translateY(-3px);
+      box-shadow: 0 7px 0 var(--rbx-dark);
+    }
+
+    .rbx-phrase-tile:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--rbx-dark);
+    }
+
+    .rbx-phrase-tile.in-answer {
+      background: var(--rbx-blue);
+      color: white;
+      border-color: var(--rbx-blue-dark);
+      box-shadow: 0 4px 0 var(--rbx-blue-dark);
+    }
+
+    .rbx-phrase-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      min-height: 46px;
+    }
+
+    .rbx-game-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .rbx-game-actions .rbx-btn {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+    }
+
+    /* FEEDBACK */
+    .rbx-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .85);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .rbx-overlay.show {
+      display: flex;
+    }
+
+    .rbx-feedback-card {
+      width: 100%;
+      max-width: 360px;
+      animation: rbxPop .4s cubic-bezier(.175, .885, .32, 1.275);
+    }
+
+    .rbx-feedback-inner {
+      background: var(--rbx-white);
+      border: 4px solid var(--rbx-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 8px 0 var(--rbx-dark);
+    }
+
+    .rbx-feedback-header {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .rbx-feedback-header.correct-header {
+      background: var(--rbx-green);
+    }
+
+    .rbx-feedback-header.wrong-header {
+      background: var(--rbx-red);
+    }
+
+    .rbx-feedback-emoji {
+      font-size: 56px;
+      margin-bottom: 8px;
+    }
+
+    .rbx-feedback-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: 32px;
+      color: white;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, .3);
+    }
+
+    .rbx-feedback-body {
+      padding: 16px 20px;
+      background: white;
+    }
+
+    .rbx-feedback-msg {
+      font-size: 14px;
+      color: var(--rbx-gray3);
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .rbx-correct-box {
+      background: var(--rbx-offwhite);
+      border: 2px solid var(--rbx-gray2);
+      border-left: 4px solid var(--rbx-blue);
+      border-radius: var(--radius);
+      padding: 12px;
+      font-size: 13px;
+      color: #333;
+      margin-bottom: 14px;
+    }
+
+    .rbx-correct-box strong {
+      display: block;
+      color: var(--rbx-blue);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    /* ACHIEVEMENT */
+    .rbx-ach-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .9);
+      align-items: center;
+      justify-content: center;
+      z-index: 150;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .rbx-ach-overlay.show {
+      display: flex;
+    }
+
+    .rbx-ach-card {
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      animation: rbxPop .5s cubic-bezier(.175, .885, .32, 1.275);
+    }
+
+    .rbx-ach-inner {
+      background: var(--rbx-white);
+      border: 4px solid var(--rbx-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 10px 0 var(--rbx-yellow-dark);
+    }
+
+    .rbx-ach-header {
+      background: var(--rbx-yellow);
+      padding: 24px 20px 16px;
+      border-bottom: 4px solid var(--rbx-yellow-dark);
+    }
+
+    .rbx-ach-icon {
+      font-size: 72px;
+      margin-bottom: 8px;
+      animation: bounce 1s infinite;
+    }
+
+    .rbx-ach-new {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rbx-dark);
+    }
+
+    .rbx-ach-body {
+      padding: 16px 20px;
+      background: white;
+    }
+
+    .rbx-ach-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: 28px;
+      color: var(--rbx-dark);
+      margin-bottom: 4px;
+    }
+
+    .rbx-ach-desc {
+      font-size: 13px;
+      color: var(--rbx-gray3);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* COMPLETE */
+    #screen-complete {
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px;
+    }
+
+    .rbx-complete-card {
+      width: 100%;
+      max-width: 380px;
+      animation: rbxPop .5s cubic-bezier(.175, .885, .32, 1.275);
+    }
+
+    .rbx-complete-inner {
+      background: var(--rbx-white);
+      border: 4px solid var(--rbx-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 8px 0 var(--rbx-dark);
+    }
+
+    .rbx-complete-header {
+      background: var(--rbx-yellow);
+      padding: 28px 20px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--rbx-yellow-dark);
+    }
+
+    .rbx-trophy {
+      font-size: 64px;
+      margin-bottom: 8px;
+      animation: bounce 1s infinite;
+    }
+
+    .rbx-complete-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: 34px;
+      color: var(--rbx-dark);
+    }
+
+    .rbx-complete-sub {
+      font-size: 13px;
+      color: rgba(0, 0, 0, .6);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .rbx-complete-body {
+      padding: 16px 20px;
+      background: white;
+    }
+
+    .rbx-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .rbx-stat-box {
+      background: var(--rbx-offwhite);
+      border: 3px solid var(--rbx-dark);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 3px 0 var(--rbx-dark);
+    }
+
+    .rbx-stat-val {
+      font-family: 'Boogaloo', cursive;
+      font-size: 28px;
+      color: var(--rbx-red);
+    }
+
+    .rbx-stat-lbl {
+      font-size: 11px;
+      color: var(--rbx-gray3);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    /* LEADERBOARD */
+    #screen-leaderboard {
+      padding: 0;
+    }
+
+    .rbx-lb-body {
+      padding: 16px;
+    }
+
+    .rbx-lb-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rbx-lb-tab {
+      flex: 1;
+      min-width: 80px;
+      padding: 10px;
+      background: rgba(0, 0, 0, .4);
+      border: 3px solid rgba(255, 255, 255, .15);
+      border-radius: var(--radius);
+      text-align: center;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 12px;
+      color: rgba(255, 255, 255, .5);
+      transition: all .15s;
+    }
+
+    .rbx-lb-tab.active {
+      background: var(--rbx-yellow);
+      border-color: var(--rbx-yellow-dark);
+      color: var(--rbx-dark);
+    }
+
+    .rbx-lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rbx-lb-item {
+      background: var(--rbx-white);
+      border: 3px solid var(--rbx-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 0 var(--rbx-dark);
+      display: flex;
+      align-items: stretch;
+    }
+
+    .rbx-lb-rank-col {
+      width: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Boogaloo', cursive;
+      font-size: 22px;
+      color: white;
+      background: var(--rbx-gray3);
+      padding: 12px 8px;
+      flex-shrink: 0;
+    }
+
+    .rbx-lb-item.top1 .rbx-lb-rank-col {
+      background: var(--rbx-yellow);
+      color: var(--rbx-dark);
+    }
+
+    .rbx-lb-item.top2 .rbx-lb-rank-col {
+      background: #aaa;
+    }
+
+    .rbx-lb-item.top3 .rbx-lb-rank-col {
+      background: #cd7f32;
+    }
+
+    .rbx-lb-info {
+      flex: 1;
+      padding: 10px 12px;
+      color: var(--rbx-dark);
+    }
+
+    .rbx-lb-name {
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .rbx-lb-sub {
+      font-size: 11px;
+      color: var(--rbx-gray3);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .rbx-lb-right {
+      padding: 10px 12px;
+      text-align: right;
+      color: var(--rbx-dark);
+    }
+
+    .rbx-lb-xp {
+      font-family: 'Boogaloo', cursive;
+      font-size: 20px;
+      color: var(--rbx-red);
+    }
+
+    .rbx-lb-xp-lbl {
+      font-size: 10px;
+      color: var(--rbx-gray3);
+      font-weight: 700;
+    }
+
+    .rbx-lb-streak {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--rbx-orange);
+      margin-top: 3px;
+    }
+
+    /* CLASS GROUP */
+    .rbx-class-group {
+      margin-bottom: 24px;
+    }
+
+    .rbx-class-title {
+      font-family: 'Boogaloo', cursive;
+      font-size: 18px;
+      color: var(--rbx-yellow);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
+    }
+
+    .rbx-progress-view {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rbx-student-row {
+      background: var(--rbx-white);
+      border: 3px solid var(--rbx-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 0 var(--rbx-dark);
+    }
+
+    .rbx-student-header {
+      background: var(--rbx-blue);
+      padding: 10px 14px;
+      border-bottom: 2px solid var(--rbx-blue-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rbx-student-name {
+      font-weight: 900;
+      font-size: 14px;
+      color: white;
+    }
+
+    .rbx-student-meta {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .7);
+    }
+
+    .rbx-student-pct {
+      font-family: 'Boogaloo', cursive;
+      font-size: 18px;
+      color: var(--rbx-yellow);
+    }
+
+    .rbx-student-chips {
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .rbx-chip {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 900;
+      border: 2px solid transparent;
+    }
+
+    .rbx-chip.done {
+      background: #d0ffe0;
+      color: var(--rbx-green-dark);
+      border-color: var(--rbx-green-dark);
+    }
+
+    .rbx-chip.partial {
+      background: #fff9cc;
+      color: #885500;
+      border-color: var(--rbx-yellow-dark);
+    }
+
+    .rbx-chip.not-done {
+      background: var(--rbx-offwhite);
+      color: var(--rbx-gray3);
+      border-color: var(--rbx-gray2);
+    }
+
+    /* CHARACTER SELECTION */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .char-card {
+      background: var(--rbx-offwhite);
+      border: 3px solid var(--rbx-gray2);
+      border-radius: var(--radius);
+      padding: 10px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all .15s;
+      box-shadow: 0 4px 0 var(--rbx-gray3);
+    }
+
+    .char-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 0 var(--rbx-gray3);
+      border-color: var(--rbx-blue);
+    }
+
+    .char-card:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--rbx-gray3);
+    }
+
+    .char-card.selected {
+      background: #e8f0ff;
+      border-color: var(--rbx-blue);
+      box-shadow: 0 4px 0 var(--rbx-blue-dark);
+    }
+
+    .char-canvas {
+      display: block;
+      margin: 0 auto 6px;
+      image-rendering: pixelated;
+    }
+
+    .char-name {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--rbx-dark);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .char-card.selected .char-name {
+      color: var(--rbx-blue);
+    }
+
+    /* REALTIME INDICATOR */
+    .realtime-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--rbx-green);
+    }
+
+    .realtime-dot::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--rbx-green);
+      border-radius: 50%;
+      animation: rtPulse 1.5s infinite;
+    }
+
+    .realtime-dot.offline {
+      color: var(--rbx-gray3);
+    }
+
+    .realtime-dot.offline::before {
+      background: var(--rbx-gray3);
+      animation: none;
+    }
+
+    /* LOADING */
+    .rbx-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      gap: 12px;
+      color: rgba(255, 255, 255, .5);
+      font-weight: 800;
+    }
+
+    .rbx-spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, .2);
+      border-top-color: var(--rbx-yellow);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    /* TOAST */
+    .rbx-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--rbx-dark);
+      border: 3px solid var(--rbx-yellow);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--rbx-yellow);
+      z-index: 500;
+      transition: transform .3s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, .5);
+      white-space: nowrap;
+    }
+
+    .rbx-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    /* EFFECTS */
+    .rbx-confetti {
+      position: fixed;
+      pointer-events: none;
+      z-index: 200;
+      animation: confettiFall linear forwards;
+    }
+
+    .rbx-xp-popup {
+      position: fixed;
+      font-family: 'Boogaloo', cursive;
+      font-size: 24px;
+      color: var(--rbx-yellow);
+      text-shadow: 2px 2px 0 var(--rbx-dark);
+      pointer-events: none;
+      z-index: 300;
+      animation: xpFloat 1.2s ease forwards;
+    }
+
+    .rbx-streak-flash {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Boogaloo', cursive;
+      font-size: clamp(30px, 8vw, 52px);
+      color: var(--rbx-yellow);
+      text-shadow: 3px 3px 0 var(--rbx-dark);
+      pointer-events: none;
+      z-index: 250;
+      animation: rbxStreakFlash .9s ease forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes rbxPop {
+      from {
+        opacity: 0;
+        transform: scale(.6);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes rbxFloat {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes rbxSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes rbxShake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-8px);
+      }
+
+      40% {
+        transform: translateX(8px);
+      }
+
+      60% {
+        transform: translateX(-6px);
+      }
+
+      80% {
+        transform: translateX(6px);
+      }
+    }
+
+    @keyframes rbxPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes xpFloat {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-60px) scale(1.4);
+      }
+    }
+
+    @keyframes rbxStreakFlash {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.5);
+      }
+
+      30% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+      }
+
+      70% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.8);
+      }
+    }
+
+    @keyframes rtPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(1.4);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media(max-width:380px) {
+      .rbx-bab-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(min-width:768px) {
+      .rbx-bab-grid {
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOAST -->
+  <div class="rbx-toast" id="toast"></div>
+
+  <!-- INTRO -->
+  <div id="screen-intro" class="screen active">
+    <div class="intro-wrap">
+      <div class="intro-logo" id="intro-logo">⚡</div>
+      <div class="intro-title" id="intro-title">PINTAR FIZIK</div>
+      <div class="intro-tagline" id="intro-tagline">⚡ Hafal Definisi Fizik Sambil Bermain</div>
+      <div class="intro-dots" id="intro-dots">
+        <div class="intro-dot"></div>
+        <div class="intro-dot"></div>
+        <div class="intro-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPLASH -->
+  <div id="screen-splash" class="screen">
+    <div style="margin-bottom:24px;animation:rbxPop .6s cubic-bezier(.175,.885,.32,1.275) both;">
+      <div class="rbx-logo-block">⚡</div>
+      <div class="rbx-game-title">PINTAR FIZIK</div>
+    </div>
+    <div class="splash-btns">
+      <button class="rbx-btn rbx-btn-yellow btn-full" onclick="showLoginScreen('signin')"
+        style="font-size:20px;padding:14px;">🎮 LOG MASUK</button>
+      <button class="rbx-btn rbx-btn-red btn-full" onclick="showLoginScreen('signup')"
+        style="font-size:20px;padding:14px;">🆕 DAFTAR BARU</button>
+      <button class="rbx-btn rbx-btn-gray btn-full" onclick="showLB()" style="font-size:16px;padding:10px;">🏆 Papan
+        Markah</button>
+    </div>
+    <div
+      style="margin-top:24px;font-size:11px;color:rgba(255,255,255,.35);font-weight:800;letter-spacing:1px;text-align:center;">
+      Pintar Fizik @ 2026
+    </div>
+  </div>
+
+  <!-- LOGIN / REGISTER -->
+  <div id="screen-login" class="screen">
+    <div style="display:flex;align-items:center;justify-content:center;flex:1;padding:30px 16px;">
+      <div class="rbx-login-card">
+        <div class="rbx-panel">
+          <div class="rbx-panel-header">
+            <h2 id="login-panel-title">👤 Log Masuk Pelajar</h2>
+          </div>
+          <div class="rbx-panel-body">
+            <!-- STEP 1: Sign In -->
+            <div id="step-signin">
+              <p style="color:#666;font-size:13px;font-weight:700;margin-bottom:20px;text-align:center;">Masukkan
+                Username & Kata Laluan</p>
+              <div class="rbx-input-group">
+                <label class="rbx-input-label">Username / ID Unik</label>
+                <input class="rbx-input" type="text" id="login-username" placeholder="Cth: ali_pro" autocomplete="off">
+              </div>
+              <div class="rbx-input-group">
+                <label class="rbx-input-label">Kata Laluan</label>
+                <input class="rbx-input" type="password" id="login-password" placeholder="Masukkkan password"
+                  autocomplete="off">
+              </div>
+              <button class="rbx-btn rbx-btn-yellow btn-full" onclick="doSignIn()">Masuk Sekarang ➤</button>
+              <button class="rbx-btn rbx-btn-gray btn-full btn-sm" style="margin-top:10px;"
+                onclick="showScreen('splash')">← Kembali</button>
+            </div>
+            <!-- STEP 2: Sign Up (Register) -->
+            <div id="step-signup" style="display:none;">
+              <p style="color:#666;font-size:13px;font-weight:700;margin-bottom:20px;text-align:center;">Daftar Akaun
+                Baru 🎉</p>
+              <div class="rbx-input-group">
+                <label class="rbx-input-label">Nama Paparan</label>
+                <input class="rbx-input" type="text" id="input-name" placeholder="Nama anda" autocomplete="off">
+              </div>
+              <div class="rbx-input-group">
+                <label class="rbx-input-label">Sekolah / Kelas</label>
+                <input class="rbx-input" type="text" id="input-kelas" placeholder="Cth: MRSM Taiping (4A)"
+                  autocomplete="off">
+              </div>
+              <div class="rbx-input-group">
+                <label class="rbx-input-label">Cipta Username / ID</label>
+                <input class="rbx-input" type="text" id="input-matrik" placeholder="Cth: fizik_hebat"
+                  autocomplete="off">
+              </div>
+              <div class="rbx-input-group">
+                <label class="rbx-input-label">Cipta Kata Laluan</label>
+                <input class="rbx-input" type="password" id="input-password" placeholder="Mesti ingat ya!"
+                  autocomplete="off">
+              </div>
+              <div class="rbx-input-group">
+                <label class="rbx-input-label">Tingkatan</label>
+                <select class="rbx-input" id="input-form">
+                  <option value="4">Tingkatan 4</option>
+                  <option value="5">Tingkatan 5</option>
+                </select>
+              </div>
+              <div class="rbx-input-group">
+                <label class="rbx-input-label">Pilih Character</label>
+                <div class="char-grid" id="char-grid"></div>
+                <input type="hidden" id="input-char" value="">
+              </div>
+              <button class="rbx-btn rbx-btn-red btn-full" onclick="doRegister()">Daftar & Mula! 🚀</button>
+              <button class="rbx-btn rbx-btn-gray btn-full btn-sm" style="margin-top:10px;"
+                onclick="showScreen('splash')">← Kembali</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUEST REGISTER -->
+  <div id="screen-guest" class="screen">
+    <div style="display:flex;align-items:center;justify-content:center;flex:1;padding:30px 16px;">
+      <div class="rbx-login-card">
+        <div class="rbx-panel">
+          <div class="rbx-panel-header" style="background:var(--rbx-red);">
+            <h2>⚡ Daftar & Main!</h2>
+          </div>
+          <div class="rbx-panel-body">
+            <div class="guest-badge"
+              style="background:#e8f4ff;border:2px solid var(--rbx-blue);border-radius:var(--radius);padding:12px;margin-bottom:20px;text-align:center;">
+              <div style="font-size:28px;margin-bottom:4px;">🆓</div>
+              <div style="font-weight:900;font-size:14px;color:var(--rbx-blue);">AKSES PERCUMA</div>
+              <div style="font-size:12px;color:#666;margin-top:4px;">Tingkatan 4 penuh • Tingkatan 5 terkunci</div>
+            </div>
+            <div class="rbx-input-group">
+              <label class="rbx-input-label">Nama Paparan</label>
+              <input class="rbx-input" type="text" id="guest-name" placeholder="Nama kamu" autocomplete="off">
+            </div>
+            <div class="rbx-input-group">
+              <label class="rbx-input-label">Sekolah</label>
+              <input class="rbx-input" type="text" id="guest-school" placeholder="Contoh: MRSM Taiping"
+                autocomplete="off">
+            </div>
+            <div class="rbx-input-group">
+              <label class="rbx-input-label">Tingkatan</label>
+              <select class="rbx-input" id="guest-form">
+                <option value="4">Tingkatan 4</option>
+                <option value="5">Tingkatan 5</option>
+              </select>
+            </div>
+            <div class="rbx-input-group">
+              <label class="rbx-input-label">Pilih Character</label>
+              <div class="char-grid" id="char-grid-guest"></div>
+              <input type="hidden" id="guest-char" value="">
+            </div>
+            <div class="rbx-input-group">
+              <label class="rbx-input-label">Kata Laluan Akaun Guest</label>
+              <input class="rbx-input" type="password" id="guest-password" placeholder="Jangan sampai lupa!"
+                autocomplete="off">
+            </div>
+            <button class="rbx-btn rbx-btn-red btn-full" onclick="doGuestLogin()">Main Sekarang! ➤</button>
+            <button class="rbx-btn rbx-btn-gray btn-full btn-sm" style="margin-top:10px;"
+              onclick="showScreen('splash')">← Kembali</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCKED SCREEN -->
+  <div id="screen-locked" class="screen">
+    <div style="display:flex;align-items:center;justify-content:center;flex:1;padding:30px 16px;">
+      <div style="width:100%;max-width:380px;animation:rbxPop .5s cubic-bezier(.175,.885,.32,1.275) both;">
+        <div class="rbx-panel">
+          <div class="rbx-panel-header" style="background:#333;justify-content:center;">
+            <h2>🔒 Kandungan Terkunci</h2>
+          </div>
+          <div class="rbx-panel-body" style="text-align:center;">
+            <div style="font-size:64px;margin-bottom:12px;">🔐</div>
+            <div id="locked-title"
+              style="font-family:'Boogaloo',cursive;font-size:24px;color:var(--rbx-dark);margin-bottom:8px;">Terkunci
+            </div>
+            <div style="font-size:13px;color:#666;font-weight:700;margin-bottom:24px;line-height:1.6;">
+              Kamu perlu <strong>langganan penuh</strong> untuk akses ini.<br>
+              Hubungi cikgu untuk unlock!
+            </div>
+            <div
+              style="background:#f8f8f8;border:2px solid #eee;border-radius:var(--radius);padding:16px;margin-bottom:20px;text-align:left;">
+              <div style="font-weight:900;font-size:13px;color:#333;margin-bottom:10px;">✨ Dengan langganan penuh:</div>
+              <div style="font-size:13px;color:#555;font-weight:700;line-height:2;">
+                ✅ Tingkatan 4 — Semua 6 bab<br>
+                ✅ Tingkatan 5 — Semua 7 bab<br>
+                ✅ Leaderboard & Progress<br>
+                ✅ Achievements & Badges<br>
+                ✅ Character pixel art
+              </div>
+            </div>
+            <div
+              style="background:#fff3cd;border:2px solid #ffc107;border-radius:var(--radius);padding:12px;margin-bottom:16px;text-align:center;">
+              <div
+                style="font-size:11px;font-weight:900;color:#856404;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">
+                ID Kamu</div>
+              <div id="locked-player-id"
+                style="font-family:'Boogaloo',cursive;font-size:16px;color:#533f03;word-break:break-all;">-</div>
+              <div style="font-size:11px;color:#856404;font-weight:700;margin-top:4px;">Copy ID ni dan hantar ke bot
+              </div>
+            </div>
+            <a id="bot-btn" href="https://t.me/pintarfizik_bot" target="_blank" class="rbx-btn rbx-btn-green btn-full"
+              style="text-decoration:none;margin-bottom:10px;display:flex;">
+              ✈️ Buka Bot & Request Akses
+            </a>
+            <button class="rbx-btn rbx-btn-gray btn-full btn-sm" id="locked-back-btn" onclick="goBackFromLocked()">←
+              Balik</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECT BAB -->
+  <div id="screen-select" class="screen">
+    <div class="rbx-topbar">
+      <button class="rbx-btn rbx-btn-gray btn-xs" onclick="showScreen('splash')">← Keluar</button>
+      <span class="rbx-topbar-title">🗺️ Pilih Bab</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="rbx-btn rbx-btn-yellow btn-xs" onclick="showLB()"
+          style="font-size:13px;padding:6px 10px;">🏆</button>
+        <div class="rbx-player-card"><canvas id="topbar-avatar" class="char-canvas" width="28" height="28"
+            style="border-radius:4px;border:2px solid white;margin:0;"></canvas><span class="rbx-player-name"
+            id="player-name-display">-</span></div>
+      </div>
+    </div>
+    <div class="rbx-stats-row">
+      <div class="rbx-stat-chip robux">💰 <span id="xp-display">0</span> XP</div>
+      <div class="rbx-stat-chip streak">🔥 Streak: <span id="streak-display">0</span></div>
+      <div class="rbx-stat-chip badges">🏅 <span id="badges-display">0</span> Badge</div>
+    </div>
+    <div class="rbx-select-body">
+      <div class="rbx-form-tabs" id="form-tabs"></div>
+      <div class="rbx-section-label">📚 Pilih Bab untuk Dihafal</div>
+      <div class="rbx-bab-grid" id="bab-grid"></div>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="screen-game" class="screen">
+    <div class="rbx-game-topbar">
+      <button class="rbx-btn rbx-btn-gray btn-xs" onclick="confirmQuit()">✕</button>
+      <span class="rbx-game-topbar-title" id="game-bab-title">Bab 1</span>
+      <div class="rbx-lives" id="lives-display"></div>
+    </div>
+    <div class="rbx-game-body">
+      <div class="rbx-timer-panel">
+        <div class="rbx-timer-row"><span class="rbx-timer-label">⏱️ Masa Tinggal</span><span class="rbx-timer-num"
+            id="timer-num">30</span></div>
+        <div class="rbx-timer-track">
+          <div class="rbx-timer-fill safe" id="timer-bar" style="width:100%"></div>
+        </div>
+      </div>
+      <div class="rbx-progress-panel">
+        <div class="rbx-progress-row"><span id="progress-text">0/0 selesai</span><span id="progress-pct">0%</span></div>
+        <div class="rbx-progress-track">
+          <div class="rbx-progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="rbx-term-card">
+        <div class="rbx-term-header">
+          <div class="rbx-term-label">📖 Istilah / Hukum</div>
+        </div>
+        <div class="rbx-term-body">
+          <div class="rbx-term-name" id="term-name">-</div>
+        </div>
+      </div>
+      <div class="rbx-instruction">👇 Klik frasa untuk susun definisi (5 kumpulan):</div>
+      <div class="rbx-answer-area" id="answer-area"></div>
+      <div class="rbx-phrase-bank" id="phrase-bank"></div>
+      <div class="rbx-game-actions">
+        <button class="rbx-btn rbx-btn-gray" onclick="clearAnswer()">🔄 Reset</button>
+        <button class="rbx-btn rbx-btn-green" onclick="checkAnswer()">✅ Semak</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETE -->
+  <div id="screen-complete" class="screen">
+    <div class="rbx-complete-card" style="margin:auto;">
+      <div class="rbx-complete-inner">
+        <div class="rbx-complete-header">
+          <div class="rbx-trophy">🏆</div>
+          <div class="rbx-complete-title">BAB SELESAI!</div>
+          <div class="rbx-complete-sub" id="complete-subtitle">Tahniah!</div>
+        </div>
+        <div class="rbx-complete-body">
+          <div class="rbx-stats-grid">
+            <div class="rbx-stat-box">
+              <div class="rbx-stat-val" id="stat-terms">0</div>
+              <div class="rbx-stat-lbl">Istilah Hafal</div>
+            </div>
+            <div class="rbx-stat-box">
+              <div class="rbx-stat-val" id="stat-streak">0🔥</div>
+              <div class="rbx-stat-lbl">Streak</div>
+            </div>
+            <div class="rbx-stat-box">
+              <div class="rbx-stat-val" id="stat-xp">0</div>
+              <div class="rbx-stat-lbl">Jumlah XP</div>
+            </div>
+            <div class="rbx-stat-box">
+              <div class="rbx-stat-val" id="stat-babs">0</div>
+              <div class="rbx-stat-lbl">Bab Siap</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button class="rbx-btn rbx-btn-yellow btn-full" onclick="showScreen('select')">📚 Pilih Bab Lain</button>
+            <button class="rbx-btn rbx-btn-gray btn-full btn-sm" onclick="showScreen('leaderboard')">🏆 Papan
+              Markah</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div id="screen-leaderboard" class="screen">
+    <div class="rbx-topbar">
+      <button class="rbx-btn rbx-btn-gray btn-xs" onclick="goBackFromLB()">← Balik</button>
+      <span class="rbx-topbar-title">🏆 Papan Markah</span>
+      <div class="realtime-dot" id="realtime-dot">LIVE</div>
+    </div>
+    <div class="rbx-lb-body">
+      <div class="rbx-lb-tabs" id="lb-tabs">
+        <div class="rbx-lb-tab active" id="tab-all">🌍 Ranking</div>
+      </div>
+      <!-- FILTERS — nampak dalam tab Ranking & Progress je -->
+      <div id="lb-ranking-view" class="rbx-lb-list"></div>
+    </div>
+  </div>
+
+  <!-- TEACHER PIN OVERLAY -->
+  <div class="rbx-overlay" id="teacher-pin-overlay">
+    <div style="width:100%;max-width:320px;animation:rbxPop .4s cubic-bezier(.175,.885,.32,1.275);">
+      <div class="rbx-panel">
+        <div class="rbx-panel-header" style="background:#333;justify-content:center;">
+          <h2>👑 Teacher Mode</h2>
+        </div>
+        <div class="rbx-panel-body" style="text-align:center;">
+          <div style="font-size:40px;margin-bottom:12px;">🔐</div>
+          <p style="color:#666;font-size:13px;font-weight:700;margin-bottom:16px;">Masukkan PIN cikgu</p>
+          <div class="rbx-input-group">
+            <input class="rbx-input" type="password" id="teacher-pin-input" placeholder="PIN"
+              style="text-align:center;font-size:24px;letter-spacing:8px;" maxlength="6">
+          </div>
+          <button class="rbx-btn rbx-btn-red btn-full" onclick="checkTeacherPin()">Masuk 👑</button>
+          <button class="rbx-btn rbx-btn-gray btn-full btn-sm" style="margin-top:10px;"
+            onclick="closeTeacherPin()">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="rbx-overlay" id="feedback-overlay">
+    <div class="rbx-feedback-card">
+      <div class="rbx-feedback-inner">
+        <div class="rbx-feedback-header" id="feedback-header">
+          <div class="rbx-feedback-emoji" id="feedback-emoji">🎉</div>
+          <div class="rbx-feedback-title" id="feedback-title">Betul!</div>
+        </div>
+        <div class="rbx-feedback-body">
+          <div class="rbx-correct-box" id="correct-answer-box" style="display:none"><strong>Definisi
+              betul:</strong><span id="correct-answer-text"></span></div>
+          <div class="rbx-feedback-msg" id="feedback-msg"></div>
+          <button class="rbx-btn rbx-btn-red btn-full" id="feedback-btn">Seterusnya ➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENT -->
+  <div class="rbx-ach-overlay" id="achievement-overlay">
+    <div class="rbx-ach-card">
+      <div class="rbx-ach-inner">
+        <div class="rbx-ach-header">
+          <div class="rbx-ach-icon" id="ach-icon">🏅</div>
+          <div class="rbx-ach-new">✨ ACHIEVEMENT UNLOCKED ✨</div>
+        </div>
+        <div class="rbx-ach-body">
+          <div class="rbx-ach-title" id="ach-title">Nama Badge</div>
+          <div class="rbx-ach-desc" id="ach-desc">Keterangan</div>
+          <button class="rbx-btn rbx-btn-yellow btn-full" onclick="closeAchievement()">Awesome! 🎉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // PIXEL ART CHARACTERS
+    // ============================================================
+    const CHARS = {
+      wizard: {
+        name: 'Wizard',
+        palette: ['#00000000', '#6a0dad', '#9b59b6', '#f1c40f', '#ffffff', '#3d1a6e', '#e0c090', '#c0a070'],
+        pixels: [[0, 0, 2, 2, 2, 2, 0, 0], [0, 2, 3, 3, 3, 2, 2, 0], [0, 0, 2, 2, 2, 2, 0, 0], [0, 1, 6, 6, 6, 6, 1, 0], [1, 1, 6, 7, 7, 6, 1, 1], [0, 1, 6, 6, 6, 6, 1, 0], [0, 1, 1, 1, 1, 1, 1, 0], [0, 0, 1, 0, 0, 1, 0, 0]]
+      },
+      ninja: {
+        name: 'Ninja',
+        palette: ['#00000000', '#1a1a2e', '#16213e', '#e94560', '#ffffff', '#0f3460', '#c0c0c0', '#888888'],
+        pixels: [[0, 0, 1, 1, 1, 1, 0, 0], [0, 1, 1, 1, 1, 1, 1, 0], [0, 1, 4, 1, 1, 4, 1, 0], [0, 1, 1, 1, 1, 1, 1, 0], [0, 2, 3, 3, 3, 3, 2, 0], [2, 2, 5, 5, 5, 5, 2, 2], [0, 2, 5, 5, 5, 5, 2, 0], [0, 2, 6, 0, 0, 6, 2, 0]]
+      },
+      robot: {
+        name: 'Robot',
+        palette: ['#00000000', '#7f8c8d', '#95a5a6', '#3498db', '#e74c3c', '#2c3e50', '#f39c12', '#ecf0f1'],
+        pixels: [[0, 5, 5, 5, 5, 5, 5, 0], [5, 1, 1, 1, 1, 1, 1, 5], [5, 1, 3, 1, 1, 3, 1, 5], [5, 1, 1, 1, 1, 1, 1, 5], [5, 2, 4, 2, 2, 4, 2, 5], [5, 2, 2, 2, 2, 2, 2, 5], [5, 6, 2, 2, 2, 2, 6, 5], [0, 5, 7, 0, 0, 7, 5, 0]]
+      },
+      alien: {
+        name: 'Alien',
+        palette: ['#00000000', '#2ecc71', '#27ae60', '#1abc9c', '#ffffff', '#145a32', '#a9dfbf', '#f9e79f'],
+        pixels: [[0, 0, 1, 1, 1, 1, 0, 0], [0, 1, 1, 1, 1, 1, 1, 0], [1, 1, 4, 1, 1, 4, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [0, 1, 3, 6, 6, 3, 1, 0], [0, 2, 1, 1, 1, 1, 2, 0], [2, 2, 2, 2, 2, 2, 2, 2], [0, 2, 0, 2, 2, 0, 2, 0]]
+      },
+      dragon: {
+        name: 'Dragon',
+        palette: ['#00000000', '#c0392b', '#e74c3c', '#f39c12', '#f1c40f', '#7d1a0a', '#ff8c69', '#ffffff'],
+        pixels: [[0, 1, 0, 0, 0, 0, 1, 0], [1, 1, 2, 2, 2, 2, 1, 1], [0, 2, 7, 2, 2, 7, 2, 0], [0, 2, 2, 2, 2, 2, 2, 0], [0, 2, 3, 6, 6, 3, 2, 0], [2, 2, 2, 2, 2, 2, 2, 2], [0, 1, 4, 4, 4, 4, 1, 0], [0, 1, 0, 1, 1, 0, 1, 0]]
+      },
+      ghost: {
+        name: 'Ghost',
+        palette: ['#00000000', '#ecf0f1', '#bdc3c7', '#2c3e50', '#9b59b6', '#7f8c8d', '#d5dbdb', '#3498db'],
+        pixels: [[0, 0, 1, 1, 1, 1, 0, 0], [0, 1, 1, 1, 1, 1, 1, 0], [1, 1, 3, 1, 1, 3, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1], [1, 4, 1, 1, 1, 1, 4, 1], [1, 1, 2, 1, 1, 2, 1, 1], [1, 0, 1, 0, 0, 1, 0, 1]]
+      }
+    };
+    const CHAR_KEYS = ['wizard', 'ninja', 'robot', 'alien', 'dragon', 'ghost'];
+    const PX = 8;
+
+    function drawChar(canvas, key, scale) {
+      const ch = CHARS[key]; if (!ch || !canvas) return;
+      const s = scale || 5; canvas.width = PX * s; canvas.height = PX * s;
+      const ctx = canvas.getContext('2d'); ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ch.pixels.forEach((row, y) => row.forEach((ci, x) => {
+        if (ch.palette[ci] === '#00000000') return;
+        ctx.fillStyle = ch.palette[ci]; ctx.fillRect(x * s, y * s, s, s);
+      }));
+    }
+
+    function buildCharGrid() { buildCharGridFor('char-grid', 'input-char'); }
+
+    function buildCharGridFor(gridId, inputId) {
+      const grid = document.getElementById(gridId); if (!grid) return;
+      grid.innerHTML = '';
+      CHAR_KEYS.forEach(key => {
+        const ch = CHARS[key];
+        const card = document.createElement('div'); card.className = 'char-card'; card.id = gridId + '-' + key;
+        const canvas = document.createElement('canvas'); canvas.className = 'char-canvas';
+        card.appendChild(canvas);
+        const lbl = document.createElement('div'); lbl.className = 'char-name'; lbl.textContent = ch.name;
+        card.appendChild(lbl); card.onclick = () => selectCharFor(gridId, inputId, key);
+        grid.appendChild(card);
+        drawChar(canvas, key, 5);
+      });
+      selectCharFor(gridId, inputId, CHAR_KEYS[0]);
+    }
+
+    function selectCharFor(gridId, inputId, key) {
+      const inp = document.getElementById(inputId); if (inp) inp.value = key;
+      CHAR_KEYS.forEach(k => { const c = document.getElementById(gridId + '-' + k); if (c) c.className = 'char-card' + (k === key ? ' selected' : ''); });
+    }
+
+    function updateTopbarAvatar(charKey) {
+      const canvas = document.getElementById('topbar-avatar');
+      if (canvas) drawChar(canvas, charKey || 'wizard', 3);
+    }
+
+    // ============================================================
+    // SUPABASE CONFIG — GANTI DUA BARIS INI
+    // ============================================================
+    const SUPABASE_URL = 'https://uplfpvahnvbvqcotzpmx.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_JfOmQcAvaholyWYBAF2l_w_3QRS4eua';
+    // ============================================================
+
+    const sbHeaders = {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY,
+      'Prefer': 'return=representation'
+    };
+
+    async function sbGet(table, query = '') {
+      try {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}${query}`, { headers: sbHeaders });
+        if (!r.ok) return null;
+        return await r.json();
+      } catch (e) { return null; }
+    }
+
+    async function sbUpsert(table, data) {
+      try {
+        const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+          method: 'POST',
+          headers: { ...sbHeaders, 'Prefer': 'resolution=merge-duplicates,return=representation' },
+          body: JSON.stringify(data)
+        });
+        if (!r.ok) return null;
+        return await r.json();
+      } catch (e) { return null; }
+    }
+
+    // ============================================================
+    // DATA
+    // ============================================================
+    function splitPhrases(def, n) {
+      const words = def.split(' ');
+      if (words.length <= n) return words;
+      const size = Math.ceil(words.length / n);
+      const phrases = [];
+      for (let i = 0; i < words.length; i += size) phrases.push(words.slice(i, i + size).join(' '));
+      while (phrases.length > n) { const last = phrases.pop(); phrases[phrases.length - 1] += ' ' + last; }
+      return phrases;
+    }
+
+    const RAW = {
+      4: {
+        "1": {
+          name: "Pengenalan Fizik", terms: [
+            { term: "Kuantiti asas", def: "Kuantiti fizik yang tidak boleh diterbitkan daripada kuantiti fizik yang lain" },
+            { term: "Kuantiti terbitan", def: "Kuantiti yang boleh diterbitkan daripada kuantiti fizik yang lain" },
+            { term: "Kuantiti skalar", def: "Kuantiti fizik yang mempunyai magnitud sahaja" },
+            { term: "Kuantiti vektor", def: "Kuantiti fizik yang mempunyai magnitud dan arah" },
+          ]
+        },
+        "2": {
+          name: "Daya dan Gerakan", terms: [
+            { term: "Gerakan linear", def: "Pergerakan dalam satu lintasan yang lurus" },
+            { term: "Laju", def: "Kadar perubahan jarak" },
+            { term: "Halaju", def: "Kadar perubahan sesaran" },
+            { term: "Pecutan", def: "Kadar perubahan halaju" },
+            { term: "Gerakan jatuh bebas", def: "Pergerakan objek yang hanya dipengaruhi oleh daya graviti sahaja" },
+            { term: "Inersia", def: "Kecenderungan sesuatu objek untuk kekal dalam keadaan asalnya sama ada pegun atau bergerak dalam garisan lurus dengan halaju malar" },
+            { term: "Hukum Gerakan Newton I", def: "Sesuatu objek akan kekal dalam keadaan pegun atau bergerak dengan halaju malar jika tiada daya luar bertindak ke atasnya" },
+            { term: "Momentum", def: "Kuantiti vektor sesuatu objek" },
+            { term: "Daya", def: "Tolakan dan tarikan" },
+            { term: "Hukum Gerakan Newton II", def: "Kadar perubahan momentum berkadar terus dengan daya dan bertindak pada arah tindakan daya" },
+            { term: "Impuls", def: "Perubahan momentum" },
+            { term: "Daya impuls", def: "Kadar perubahan momentum dalam perlanggaran atau hentaaman dalam masa yang singkat" },
+            { term: "Hukum Gerakan Newton III", def: "Setiap daya tindakan terdapat satu daya tindak balas yang sama magnitud tetapi bertentangan arah" },
+            { term: "Berat", def: "Kuantiti vektor yang bertindak ke arah pusat Bumi" },
+          ]
+        },
+        "3": {
+          name: "Graviti", terms: [
+            { term: "Hukum Kegravitian Semesta Newton", def: "Daya graviti antara dua jasad adalah berkadar terus dengan hasil darab jisim kedua-dua jasad dan berkadar songsang dengan kuasa dua jarak di antara pusat dua jasad tersebut" },
+            { term: "Daya memusat", def: "Daya yang bertindak ke atas suatu jasad yang melakukan gerakan membulat" },
+            { term: "Hukum Kepler I", def: "Orbit bagi setiap planet adalah elips dengan Matahari berada di satu daripada fokusnya" },
+            { term: "Hukum Kepler II", def: "Garis yang menyambungkan planet dengan Matahari akan mencakupi luas yang sama dalam selang masa yang sama apabila planet bergerak dalam orbitnya" },
+            { term: "Hukum Kepler III", def: "Kuasa dua tempoh orbit planet adalah berkadar terus dengan kuasa tiga jejari orbitnya" },
+            { term: "Jejari orbit", def: "Nilai purata bagi jarak di antara planet dengan Matahari" },
+            { term: "Halaju lepas", def: "Halaju minimum yang diperlukan oleh objek di permukaan Bumi untuk mengatasi daya graviti dan terlepas ke angkasa lepas" },
+          ]
+        },
+        "4": {
+          name: "Haba", terms: [
+            { term: "Suhu", def: "Darjah kepanasan bagi sesuatu objek" },
+            { term: "Haba", def: "Jumlah tenaga terma yang boleh dipindahkan dari satu objek ke objek yang lain" },
+            { term: "Keseimbangan terma", def: "Pemindahan bersih haba antara dua objek itu adalah sifar" },
+            { term: "Muatan haba", def: "Kuantiti haba yang diperlukan untuk menaikkan suhu objek sebanyak satu darjah Celsius" },
+            { term: "Muatan haba tentu", def: "Kuantiti haba yang diperlukan untuk menaikkan suhu sebanyak satu darjah Celsius bagi jisim satu kilogram bahan" },
+            { term: "Haba pendam", def: "Haba yang diserap semasa peleburan dan pendidihan tanpa perubahan suhu" },
+            { term: "Haba pendam tentu pelakuran", def: "Kuantiti haba yang diserap semasa peleburan atau kuantiti haba yang dibebaskan semasa pembekuan bagi satu kilogram bahan tanpa perubahan suhu" },
+            { term: "Haba pendam tentu pengewapan", def: "Kuantiti haba yang diserap semasa pendidihan atau kuantiti haba yang dibebaskan semasa kondensasi bagi satu kilogram bahan tanpa perubahan suhu" },
+            { term: "Hukum Boyle", def: "Tekanan berkadar songsang dengan isi padu bagi suatu gas berjisim tetap pada suhu malar" },
+            { term: "Hukum Charles", def: "Isi padu berkadar terus dengan suhu mutlak bagi suatu gas berjisim tetap pada tekanan malar" },
+            { term: "Hukum Gay-Lussac", def: "Tekanan berkadar terus dengan suhu mutlak bagi suatu gas berjisim tetap pada isi padu malar" },
+          ]
+        },
+        "5": {
+          name: "Gelombang", terms: [
+            { term: "Getaran atau Ayunan", def: "Gerakan ulang-alik pada kedudukan kesinambungan mengikut satu lintasan yang tertutup" },
+            { term: "Amplitud", def: "Sesaran maksimum suatu zarah dari kedudukan keseimbangan" },
+            { term: "Tempoh", def: "Masa yang diambil oleh suatu zarah untuk membuat satu ayunan lengkap atau untuk menghasilkan satu gelombang oleh suatu sumber gelombang" },
+            { term: "Frekuensi", def: "Bilangan ayunan lengkap yang dilakukan oleh suatu zarah atau bilangan gelombang yang dihasilkan oleh suatu sumber gelombang dalam satu saat" },
+            { term: "Panjang gelombang", def: "Jarak di antara dua titik sefasa yang berturutan" },
+            { term: "Laju gelombang", def: "Jarak yang dilalui sesaat oleh profil gelombang" },
+            { term: "Pelembapan luaran", def: "Sistem ayunan kehilangan tenaga bagi mengatasi daya geseran atau rintangan udara" },
+            { term: "Pelembapan dalaman", def: "Sistem ayunan kehilangan tenaga kerana renggangan dan mampatan zarah-zarah yang bergetar dalam sistem tersebut" },
+            { term: "Resonans", def: "Apabila suatu sistem ayunan dikenakan daya luar yang mempunyai frekuensi yang sama dengan frekuesi asli sistem ayunan tersebut" },
+            { term: "Pembiasan gelombang", def: "Perubahan arah perambatan gelombang yang disebabkan oleh perubahan halaju gelombang apabila gelombang itu merambat dari satu medium ke medium yang lain" },
+            { term: "Pembelauan gelombang", def: "Penyebaran gelombang apabila gelombang itu merambat melalui suatu celah atau tepi suatu penghalang" },
+            { term: "Interferens gelombang", def: "Superposisi dua atau lebih gelombang dari sumber gelombang yang koheren" },
+            { term: "Interferens membina", def: "Apabila dua puncak atau dua lembangan bersuperposisi untuk menghasilkan puncak yang tinggi atau lembangan yang dalam" },
+            { term: "Interferens memusnah", def: "Apabila satu puncak dan satu lembangan bersuperposisi untuk menghasilkan sesaran paduan sifar" },
+            { term: "Spektrum elektromagnet", def: "Tujuh jenis gelombang elektromagnet membentuk satu spektrum selanjar" },
+          ]
+        },
+        "6": {
+          name: "Cahaya dan Optik", terms: [
+            { term: "Pembiasan cahaya", def: "Perubahan halaju cahaya apabila merambat melalui medium yang berlainan ketumpatan optik" },
+            { term: "Indeks biasan", def: "Nisbah laju cahaya di dalam vakum kepada laju cahaya di dalam medium" },
+            { term: "Hukum Snell", def: "Apabila cahaya merambat antara dua medium sinar tuju sinar biasan dan garis normal bertemu pada satu titik dan berada dalam satah yang sama" },
+            { term: "Pantulan dalam penuh", def: "Apabila cahaya merambat dari medium ketumpatan optik tinggi ke medium berketumpatan optik rendah" },
+            { term: "Sudut genting", def: "Sudut tuju dalam medium yang berketumpatan optik tinggi apabila sudut biasan dalam medium yang berketumpatan optik rendah sama dengan sembilan puluh darjah" },
+            { term: "Pembentukan pelangi", def: "Suatu fenomena yang disebabkan oleh pembiasan penyebaran dan pantulan dalam penuh apabila cahaya melalui titisan air dalam udara" },
+            { term: "Pusat optik", def: "Titik di pusat kanta" },
+            { term: "Paksi utama kanta", def: "Garis lurus yang menerusi pusat optik suatu kanta dan bersambung dengan pusat-pusat kelengkungan dua permukaan kanta itu" },
+            { term: "Titik fokus kanta", def: "Titik yang terletak pada paksi utama kanta" },
+            { term: "Panjang fokus kanta", def: "Jarak di antara titik fokus dengan pusat optik suatu kanta" },
+            { term: "Pembesaran linear", def: "Nisbah ketinggian imej kepada ketinggian objek" },
+          ]
+        },
+      },
+      5: {
+        "1": {
+          name: "Daya dan Keseimbangan", terms: [
+            { term: "Daya paduan", def: "Daya tunggal yang mewakili jumlah secara vektor dua atau lebih daya yang bertindak ke atas sesuatu objek" },
+            { term: "Leraian daya", def: "Proses meleraikan satu daya tunggal kepada komponen-komponen daya" },
+            { term: "Keseimbangan daya", def: "Daya-daya yang bertindak ke atasnya menghasilkan daya paduan sifar" },
+            { term: "Kekenyalan", def: "Sifat bahan yang membolehkan suatu objek kembali kepada bentuk dan saiz asalnya selepas daya yang bertindak ke atasnya dialihkan" },
+            { term: "Hukum Hooke", def: "Pemanjangan suatu spring adalah berkadar terus dengan daya yang bertindak ke atas spring jika tidak melebihi had kenyal spring itu" },
+          ]
+        },
+        "2": {
+          name: "Tekanan", terms: [
+            { term: "Tekanan atmosfera", def: "Tekanan yang disebabkan oleh berat lapisan udara yang bertindak ke atas permukaan bumi" },
+            { term: "Prinsip Pascal", def: "Tekanan yang dikenakan ke atas bendalir tertutup akan dipindahkan secara seragam ke semua arah dalam bendalir itu" },
+            { term: "Daya apungan", def: "Daya yang bertindak ke atas apabila terdapat perbezaan tekanan antara permukaan atas dengan permukaan bawah suatu objek yang terendam di dalam suatu cecair" },
+            { term: "Prinsip Archimedes", def: "Objek yang terendam sebahagian atau sepenuhnya di dalam suatu bendalir mengalami daya apungan yang sama dengan berat bendalir yang disesarkan" },
+            { term: "Prinsip Bernoulli", def: "Apabila halaju pengaliran suatu bendalir bertambah tekanan dalam bendalir akan berkurang atau sebaliknya" },
+          ]
+        },
+        "3": {
+          name: "Elektrik", terms: [
+            { term: "Medan elektrik", def: "Kawasan sekitar suatu zarah bercas di mana sebarang cas elektrik yang berada dalam kawasan tersebut akan mengalami daya elektrik" },
+            { term: "Arus elektrik", def: "Kadar pengaliran cas dalam satu konduktor" },
+            { term: "Beza keupayaan", def: "Kerja yang dilakukan untuk menggerakkan satu coulomb cas di antara dua titik tersebut" },
+            { term: "Hukum Ohm", def: "Arus yang mengalir melalui suatu konduktor elektrik berkadar langsung dengan beza keupayaan merentasi dua hujung konduktor itu dengan syarat suhu dan keadaan fizikal konduktor itu adalah tetap" },
+            { term: "Konduktor Ohm", def: "Konduktor elektrik yang mematuhi Hukum Ohm" },
+            { term: "Rintangan", def: "Nisbah beza keupayaan merentasi konduktor itu terhadap arus elektrik yang mengalir melaluinya" },
+            { term: "Superkonduktor", def: "Bahan yang mengkonduksikan elektrik tanpa sebarang rintangan" },
+            { term: "Suhu genting", def: "Suhu apabila kerintangan suatu superkonduktor menjadi sifar" },
+            { term: "Daya gerak elektrik", def: "Tenaga yang dibekalkan atau kerja yang dilakukan oleh satu sumber elektrik untuk menggerakkan satu coulomb cas dalam satu litar lengkap" },
+            { term: "Kuasa elektrik", def: "Kadar pemindahan tenaga elektrik" },
+            { term: "Kecekapan alat elektrik", def: "Peratusan kuasa output kepada kuasa inputnya" },
+          ]
+        },
+        "4": {
+          name: "Elektromagnetisme", terms: [
+            { term: "Medan lastik", def: "Medan magnet paduan yang dihasilkan oleh interaksi antara medan magnet daripada konduktor pembawa arus dengan medan magnet daripada magnet kekal" },
+            { term: "Aruhan elektromagnet", def: "Penghasilan daya gerak elektrik aruhan merentasi suatu konduktor apabila terdapat gerakan relatif antara konduktor itu dengan suatu medan magnet atau apabila konduktor itu berada di dalam medan magnet yang berubah" },
+            { term: "Hukum Lenz", def: "Arus aruhan sentiasa mengalir pada arah yang menentang perubahan fluks magnet yang menyebabkannya" },
+            { term: "Hukum Faraday", def: "Magnitud daya gerak elektrik aruhan yang mengalir dalam suatu konduktor adalah berkadar secara langsung dengan kadar perubahan fluks magnet" },
+            { term: "Transformer injak naik", def: "Transformer yang digunakan untuk menaikkan nilai voltan" },
+            { term: "Transformer injak turun", def: "Transformer yang digunakan untuk menurunkan nilai voltan" },
+            { term: "Transformer unggul", def: "Transformer yang tidak mengalami kehilangan tenaga iaitu kecekapannya ialah seratus peratus" },
+          ]
+        },
+        "5": {
+          name: "Elektronik", terms: [
+            { term: "Pancaran termion", def: "Pemancaran elektron bebas daripada permukaan logam yang dipanaskan" },
+            { term: "Sinar katod", def: "Alur elektron yang bergerak dengan berkelajuan tinggi dalam vakum" },
+            { term: "Diod semikonduktor", def: "Komponen elektronik yang membenarkan arus elektrik mengalir dalam satu arah tertentu sahaja" },
+            { term: "Rektifikasi", def: "Proses penukaran arus ulang-alik kepada arus terus" },
+            { term: "Rektifikasi gelombang penuh", def: "Proses rektifikasi yang membenarkan arus mengalir dalam satu litar lengkap" },
+            { term: "Transistor", def: "Satu komponen elektronik yang mempunyai tiga terminal iaitu pengeluar tapak dan pengumpul" },
+          ]
+        },
+        "6": {
+          name: "Fizik Nuklear", terms: [
+            { term: "Reputan radioaktif", def: "Proses nukleus tidak stabil menjadi nukleus stabil dengan memancarkan sinaran radioaktif secara spontan dan rawak" },
+            { term: "Zarah alfa", def: "Nukleus helium yang bercas positif" },
+            { term: "Zarah beta", def: "Elektron yang bergerak dengan laju dan bercas negatif" },
+            { term: "Sinar gama", def: "Gelombang elektromagnet yang berfrekuensi tinggi dan tidak bercas" },
+            { term: "Separuh hayat", def: "Masa yang diambil untuk separuh daripada bilangan asal nukleus radioaktif bagi suatu sampel radioaktif mereput" },
+            { term: "Tenaga nuklear", def: "Tenaga atom yang dibebaskan semasa tindak balas nuklear seperti reputan radioaktif dan pembelahan serta pelakuran nukleus" },
+            { term: "Pembelahan nukleus", def: "Tindak balas nuklear apabila satu nukleus yang berat menjadi dua atau lebih nukleus yang lebih ringan dengan membebaskan tenaga yang banyak" },
+            { term: "Pelakuran nukleus", def: "Tindak balas nuklear apabila nukleus yang kecil dan ringan bercantum untuk membentuk satu nukleus yang berat dengan membebaskan tenaga yang banyak dan berlaku pada keadaan suhu dan tekanan yang amat tinggi" },
+          ]
+        },
+        "7": {
+          name: "Fizik Kuantum", terms: [
+            { term: "Jasad hitam", def: "Suatu jasad unggul yang berupaya menyerap semua sinaran elektromagnet yang jatuh padanya" },
+            { term: "Kuantum tenaga", def: "Paket tenaga yang diskrit dan bukan tenaga selanjar" },
+            { term: "Fungsi kerja", def: "Tenaga minimum yang diperlukan untuk fotoelektron terlepas dari permukaan logam" },
+            { term: "Frekuensi ambang", def: "Frekuensi minimum foton cahaya yang menghasilkan kesan fotoelektrik" },
+          ]
+        },
+      }
+    };
+
+    const DATA = {};
+    for (const f in RAW) { DATA[f] = {}; for (const b in RAW[f]) { const d = RAW[f][b]; DATA[f][b] = { name: d.name, terms: d.terms.map(t => ({ term: t.term, def: t.def, phrases: splitPhrases(t.def, 5) })) }; } }
+
+    const ACHIEVEMENTS = {
+      firstBlood: { id: 'firstBlood', icon: '🩸', title: 'First Blood!', desc: 'Tahniah! Kamu siapkan bab pertama kamu.' },
+      onFire: { id: 'onFire', icon: '🔥', title: 'On Fire!', desc: '5 streak berturut-turut. Kamu tengah panas ni!' },
+      perfectBab: { id: 'perfectBab', icon: '✨', title: 'Perfect Bab!', desc: 'Siapkan satu bab tanpa sebarang kesilapan!' },
+    };
+
+    const CLASSES = ['4 Berlian', '4 Intan', '4 Delima', '4 Zamrud', '4 Topaz', '4 Nilam', '5 Berlian', '5 Intan', '5 Delima', '5 Topaz', '5 Nilam'];
+
+    let state = {
+      player: null, currentForm: '4', currentBab: null,
+      currentTerms: [], currentTermIndex: 0,
+      currentPhrases: [], placedPhrases: [],
+      lives: 3, streak: 0, xp: 0,
+      completedBabs: {}, progress: {}, achievements: {},
+      currentBabPerfect: true, timerInterval: null, timeLeft: 30,
+    };
+    let lbRefreshInterval = null;
+    let achQueue = [];
+
+    // TOAST
+    function showToast(msg, dur = 2500) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), dur);
+    }
+
+    // SCREENS
+    function showScreen(id) {
+      stopTimer();
+      if (lbRefreshInterval) { clearInterval(lbRefreshInterval); lbRefreshInterval = null; }
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + id).classList.add('active');
+      if (id === 'select') renderSelectScreen();
+      if (id === 'leaderboard') { renderLeaderboard(); startLbRefresh(); }
+      if (id === 'guest') {
+        setTimeout(() => { buildCharGridFor('char-grid-guest', 'guest-char'); }, 50);
+      }
+      if (id === 'locked') {
+        const lockedForm = state.player && state.player.form === '4' ? '5' : '4';
+        const t = document.getElementById('locked-title');
+        const b = document.getElementById('locked-back-btn');
+        const pid = document.getElementById('locked-player-id');
+        const botBtn = document.getElementById('bot-btn');
+        if (t) t.textContent = 'Tingkatan ' + lockedForm + ' Terkunci';
+        if (b) b.textContent = '← Balik Main T' + state.player.form;
+        if (pid && state.player) pid.textContent = state.player.matrik;
+        if (botBtn && state.player) {
+          const id = state.player.matrik.replace(/[^a-zA-Z0-9_]/g, '');
+          botBtn.href = 'https://t.me/pintarfizik_bot?start=' + id;
+        }
+      }
+    }
+    function showLB() {
+      showScreen('leaderboard');
+      lbCurrentTab = 'all';
+      document.getElementById('lb-ranking-view').style.display = 'flex';
+    }
+
+    function onLbFormChange() {
+      const form = (document.getElementById('lb-f-form') || {}).value || '';
+      const sel = document.getElementById('lb-f-kelas');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">Semua Kelas</option>';
+      const T4 = ['4 Berlian', '4 Intan', '4 Delima', '4 Zamrud', '4 Topaz', '4 Nilam'];
+      const T5 = ['5 Berlian', '5 Intan', '5 Delima', '5 Topaz', '5 Nilam'];
+      const list = form === '4' ? T4 : form === '5' ? T5 : [...T4, ...T5];
+      list.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = k; sel.appendChild(o); });
+      renderLeaderboard();
+    }
+
+    // LOGIN FLOW
+    // GUEST LOGIN
+    function doGuestLogin() {
+      const name = document.getElementById('guest-name').value.trim();
+      const school = document.getElementById('guest-school').value.trim();
+      const form = document.getElementById('guest-form').value || '4';
+      const char = document.getElementById('guest-char').value || 'wizard';
+      const password = document.getElementById('guest-password').value.trim();
+      if (!name) { showToast('⚠️ Masukkan nama dulu!'); return; }
+      if (!school) { showToast('⚠️ Masukkan nama sekolah!'); return; }
+      if (!password) { showToast('⚠️ Sila buat kata laluan!'); return; }
+
+      let guestMatrik = localStorage.getItem('pf_guest_matrik');
+      if (!guestMatrik) {
+        guestMatrik = 'guest_' + Date.now();
+        localStorage.setItem('pf_guest_matrik', guestMatrik);
+      }
+
+      state.player = { name, matrik: guestMatrik, form, kelas: school, char, type: 'guest', unlocked: false, password };
+      state.xp = 0; state.streak = 0; state.completedBabs = {}; state.progress = {}; state.achievements = {}; state.currentForm = form;
+
+      sbGet('players', `?matrik=eq.${encodeURIComponent(guestMatrik)}&select=*`).then(data => {
+        if (data && data.length > 0) {
+          const p = data[0];
+          state.xp = parseInt(p.xp) || 0; state.streak = parseInt(p.streak) || 0;
+          state.completedBabs = p.completed_babs || {};
+          state.progress = p.progress || {};
+          state.achievements = p.achievements || {};
+          state.player.unlocked = p.unlocked || false;
+          if (p.password !== password) {
+            showToast('❌ Kata laluan untuk akaun ini salah!');
+            return;
+          }
+          if (p.name !== name || p.char !== char) {
+            sbUpsert('players', { matrik: guestMatrik, name, char, kelas: school, password, updated_at: new Date().toISOString() });
+          }
+          showToast('👋 Selamat datang balik, ' + name + '!');
+        } else {
+          sbUpsert('players', { matrik: guestMatrik, name, form, kelas: school, char, password, type: 'guest', unlocked: false, xp: 0, streak: 0, completed_babs: {}, progress: {}, achievements: {}, updated_at: new Date().toISOString() });
+          showToast('👋 Selamat datang, ' + name + '! Enjoy T4!');
+        }
+        localStorage.setItem('pf_saved_matrik', guestMatrik);
+        renderSelectScreen();
+      });
+      showScreen('select');
+    }
+
+    async function goBackFromLocked() {
+      if (state.player) {
+        showToast('⏳ Menyemak status akses...');
+        const fresh = await sbGet('players', `?matrik=eq.${encodeURIComponent(state.player.matrik)}&select=unlocked`);
+        if (fresh && fresh[0] && fresh[0].unlocked) {
+          state.player.unlocked = true;
+          showToast('🎉 Akses Premium telah dibuka!');
+        }
+      }
+      showScreen('select');
+    }
+
+    function canAccessForm(f) {
+      if (!state.player) return false;
+      // Jika sudah bayar (unlocked), boleh akses semua
+      if (state.player.unlocked) return true;
+      // Jika belum bayar, hanya boleh akses Tingkatan asal mereka sahaja
+      return String(f) === String(state.player.form);
+    }
+
+
+    function showLoginScreen(mode) {
+      showScreen('login');
+      document.getElementById('step-signin').style.display = (mode === 'signin' ? 'block' : 'none');
+      document.getElementById('step-signup').style.display = (mode === 'signup' ? 'block' : 'none');
+      document.getElementById('login-panel-title').textContent = (mode === 'signin' ? '👤 Log Masuk' : '🆕 Daftar Baru');
+      if (mode === 'signup') buildCharGrid();
+    }
+
+    function backToMatrik() {
+      showLoginScreen('signin');
+    }
+
+    async function doSignIn() {
+      let username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      if (!username || !password) { showToast('⚠️ Isi Username dan Kata Laluan!'); return; }
+      showToast('⏳ Memeriksa akaun...');
+      const data = await sbGet('players', `?matrik=eq.${encodeURIComponent(username)}&select=*`);
+      if (data && data.length > 0) {
+        const p = data[0];
+        if (p.password !== password) {
+          showToast('❌ Kata laluan salah!');
+          return;
+        }
+        state.player = { name: p.name, matrik: p.matrik, form: p.form, kelas: p.kelas, char: p.char || 'wizard', password, unlocked: p.unlocked || false };
+        state.xp = parseInt(p.xp) || 0; state.streak = parseInt(p.streak) || 0;
+        state.completedBabs = p.completed_babs || {};
+        state.progress = p.progress || {};
+        state.achievements = p.achievements || {};
+        state.currentForm = p.form;
+        state.currentForm = p.form;
+        localStorage.setItem('pf_saved_matrik', p.matrik);
+        showToast('✅ Selamat datang balik, ' + p.name + '!');
+        showScreen('select');
+      } else {
+        showToast('❓ Username tidak dijumpai. Sila Daftar Baru.');
+      }
+    }
+
+    async function doRegister() {
+      let username = document.getElementById('input-matrik').value.trim();
+      const password = document.getElementById('input-password').value.trim();
+      const name = document.getElementById('input-name').value.trim();
+      const kelas = document.getElementById('input-kelas').value.trim();
+      const char = document.getElementById('input-char').value || 'wizard';
+
+      if (!name || !kelas || !username || !password) { showToast('⚠️ Isi semua maklumat!'); return; }
+
+      showToast('⏳ Memeriksa ketersediaan username...');
+      // Semak jika username dah ada
+      const exist = await sbGet('players', `?matrik=eq.${encodeURIComponent(username)}&select=matrik`);
+      if (exist && exist.length > 0) {
+        showToast('⚠️ Username sudah diambil. Gunakan yang lain.');
+        return;
+      }
+
+      showToast('🚀 Mendaftar...');
+      const form = document.getElementById('input-form').value || '4';
+      const newPlayer = {
+        matrik: username, name, form, kelas, char, password,
+        xp: 0, streak: 0,
+        completed_babs: {}, progress: {}, achievements: {},
+        updated_at: new Date().toISOString()
+      };
+      const result = await sbUpsert('players', newPlayer);
+      if (result) {
+        state.player = { name, matrik: username, form, kelas, char, password, unlocked: false };
+        state.xp = 0; state.streak = 0; state.completedBabs = {}; state.progress = {}; state.achievements = {}; state.currentForm = form;
+        localStorage.setItem('pf_saved_matrik', username);
+        showToast('🎉 Pendaftaran berjaya! Selamat bermain!');
+        showScreen('select');
+      } else {
+        showToast('❌ Gagal daftar. Sila cuba lagi.');
+      }
+    }
+
+    // SAVE TO SUPABASE
+    async function saveData() {
+      if (!state.player) return;
+      await sbUpsert('players', {
+        matrik: state.player.matrik,
+        name: state.player.name,
+        form: state.player.form,
+        kelas: state.player.kelas,
+        char: state.player.char || 'wizard',
+        type: state.player.type || 'registered',
+        password: state.player.password,
+        xp: parseInt(state.xp) || 0, streak: parseInt(state.streak) || 0,
+        completed_babs: state.completedBabs,
+        progress: state.progress,
+        achievements: state.achievements,
+        updated_at: new Date().toISOString()
+      });
+      // Kalau guest, semak kalau cikgu dah approve T5
+      if (state.player.type === 'guest' && !state.player.unlocked) {
+        const fresh = await sbGet('players', `?matrik=eq.${encodeURIComponent(state.player.matrik)}&select=unlocked`);
+        if (fresh && fresh[0] && fresh[0].unlocked) {
+          state.player.unlocked = true;
+          showToast('🎉 T5 dah unlock! Tahniah!');
+          renderSelectScreen();
+        }
+      }
+    }
+
+    // SELECT
+    function renderSelectScreen() {
+      if (!state.player) return;
+      document.getElementById('player-name-display').textContent = state.player.name.split(' ')[0];
+      document.getElementById('streak-display').textContent = state.streak;
+      document.getElementById('xp-display').textContent = state.xp;
+      document.getElementById('badges-display').textContent = Object.values(state.achievements).filter(v => v).length;
+      updateTopbarAvatar(state.player.char);
+      document.getElementById('form-tabs').innerHTML = ['4', '5'].map(f => {
+        const locked = !canAccessForm(f);
+        return `<div class="rbx-form-tab ${state.currentForm === f && !locked ? 'active' : ''}" onclick="switchForm('${f}')" style="${locked ? 'opacity:.6' : ''}">
+      ${locked ? '🔒 ' : ''}Tingkatan ${f}${locked ? ' (Premium)' : ''}
+    </div>`;
+      }).join('');
+      renderBabGrid();
+    }
+    function switchForm(f) {
+      if (!canAccessForm(f)) { showScreen('locked'); return; }
+      state.currentForm = f; renderSelectScreen();
+    }
+    function renderBabGrid() {
+      const babs = DATA[state.currentForm]; const grid = document.getElementById('bab-grid'); grid.innerHTML = '';
+      Object.entries(babs).forEach(([n, bab]) => {
+        const key = `${state.currentForm}-${n}`;
+        const prog = state.progress[key] || { done: 0, total: bab.terms.length };
+        const done = state.completedBabs[key]; const pct = Math.round((prog.done / prog.total) * 100);
+        const card = document.createElement('div'); card.className = `rbx-bab-card ${done ? 'completed' : ''}`;
+        card.innerHTML = `<div class="rbx-bab-card-top"><div class="rbx-bab-num">Bab ${n}</div></div>
+      <div class="rbx-bab-name">${bab.name}</div>
+      <div class="rbx-bab-bar"><div class="rbx-bab-bar-fill" style="width:${pct}%"></div></div>
+      <div class="rbx-bab-count">${prog.done}/${prog.total} istilah</div>`;
+        card.onclick = () => startBab(n); grid.appendChild(card);
+      });
+    }
+
+    // TIMER
+    function startTimer() { stopTimer(); state.timeLeft = 30; updateTimerUI(); state.timerInterval = setInterval(() => { state.timeLeft--; updateTimerUI(); if (state.timeLeft <= 0) { stopTimer(); timeUp(); } }, 1000); }
+    function stopTimer() { if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; } }
+    function updateTimerUI() {
+      const t = state.timeLeft; const num = document.getElementById('timer-num'); const bar = document.getElementById('timer-bar');
+      num.textContent = t; bar.style.width = (t / 30 * 100) + '%';
+      if (t > 15) { num.className = 'rbx-timer-num'; bar.className = 'rbx-timer-fill safe'; }
+      else if (t > 7) { num.className = 'rbx-timer-num warning'; bar.className = 'rbx-timer-fill warning'; }
+      else { num.className = 'rbx-timer-num danger'; bar.className = 'rbx-timer-fill danger'; }
+    }
+    function timeUp() { state.lives--; state.streak = 0; state.currentBabPerfect = false; renderLives(); const term = state.currentTerms[state.currentTermIndex]; if (state.lives <= 0) showFeedback(false, term, true, true); else showFeedback(false, term, false, true); }
+
+    // GAME
+    function startBab(babNum) {
+      const bab = DATA[state.currentForm][babNum]; if (!bab) return;
+      state.currentBab = babNum; state.currentTerms = [...bab.terms]; state.currentTermIndex = 0;
+      state.lives = 3; state.currentBabPerfect = true;
+      state.progress[`${state.currentForm}-${babNum}`] = { done: 0, total: bab.terms.length };
+      document.getElementById('game-bab-title').textContent = `Bab ${babNum}: ${bab.name}`;
+      renderLives(); renderProgress(); loadTerm(); showScreen('game');
+    }
+    function renderLives() { document.getElementById('lives-display').innerHTML = [0, 1, 2].map(i => `<span class="rbx-heart ${i >= state.lives ? 'lost' : ''}">❤️</span>`).join(''); }
+    function renderProgress() {
+      const key = `${state.currentForm}-${state.currentBab}`; const prog = state.progress[key] || { done: 0, total: state.currentTerms.length }; const pct = Math.round((prog.done / prog.total) * 100);
+      document.getElementById('progress-text').textContent = `${prog.done}/${prog.total} selesai`; document.getElementById('progress-pct').textContent = pct + '%'; document.getElementById('progress-fill').style.width = pct + '%';
+    }
+    function loadTerm() {
+      if (state.currentTermIndex >= state.currentTerms.length) { completeBab(); return; }
+      const term = state.currentTerms[state.currentTermIndex];
+      document.getElementById('term-name').textContent = term.term;
+      state.currentPhrases = shuffleArr([...term.phrases]); state.placedPhrases = [];
+      renderPhraseBank(); renderAnswerArea(); document.getElementById('answer-area').className = 'rbx-answer-area'; startTimer();
+    }
+    function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function renderPhraseBank() {
+      const bank = document.getElementById('phrase-bank'); bank.innerHTML = '';
+      state.currentPhrases.forEach((p, i) => {
+        if (state.placedPhrases.includes(i)) return;
+        const t = document.createElement('div'); t.className = 'rbx-phrase-tile'; t.textContent = p; t.onclick = () => placePhrase(i); bank.appendChild(t);
+      });
+    }
+    function renderAnswerArea() {
+      const area = document.getElementById('answer-area'); area.innerHTML = '';
+      state.placedPhrases.forEach((pi, pos) => {
+        const t = document.createElement('div'); t.className = 'rbx-phrase-tile in-answer'; t.textContent = state.currentPhrases[pi]; t.onclick = () => removePhrase(pos); area.appendChild(t);
+      });
+    }
+    function placePhrase(i) { if (state.placedPhrases.includes(i)) return; state.placedPhrases.push(i); renderPhraseBank(); renderAnswerArea(); }
+    function removePhrase(pos) { state.placedPhrases.splice(pos, 1); renderPhraseBank(); renderAnswerArea(); }
+    function clearAnswer() { state.placedPhrases = []; renderPhraseBank(); renderAnswerArea(); }
+
+    function checkAnswer() {
+      if (!state.placedPhrases.length) { showToast('⚠️ Susun frasa dulu!'); return; }
+      stopTimer();
+      const term = state.currentTerms[state.currentTermIndex];
+      const correct = term.phrases; const player = state.placedPhrases.map(i => state.currentPhrases[i]);
+      const ok = correct.length === player.length && correct.every((p, i) => p.toLowerCase() === player[i].toLowerCase());
+      if (ok) showFeedback(true, term);
+      else {
+        state.lives--; state.streak = 0; state.currentBabPerfect = false; renderLives();
+        if (state.lives <= 0) showFeedback(false, term, true);
+        else { const a = document.getElementById('answer-area'); a.classList.add('wrong'); setTimeout(() => { a.classList.remove('wrong'); clearAnswer(); }, 500); showFeedback(false, term, false); }
+      }
+    }
+
+    function showFeedback(correct, term, forceNext = false, isTimeUp = false) {
+      const ov = document.getElementById('feedback-overlay');
+      const hdr = document.getElementById('feedback-header'); const emoji = document.getElementById('feedback-emoji');
+      const title = document.getElementById('feedback-title'); const msg = document.getElementById('feedback-msg');
+      const cbox = document.getElementById('correct-answer-box'); const ctext = document.getElementById('correct-answer-text');
+      const btn = document.getElementById('feedback-btn');
+      if (correct) {
+        hdr.className = 'rbx-feedback-header correct-header';
+        emoji.textContent = ['🎉', '⭐', '🔥', '💥', '✨'][Math.floor(Math.random() * 5)]; title.textContent = 'Betul!';
+        const xpGain = 5;
+        state.streak++; state.xp += xpGain;
+        msg.textContent = `+${xpGain} XP • Streak: ${state.streak} 🔥`;
+        cbox.style.display = 'none'; btn.textContent = 'Seterusnya ➤'; btn.className = 'rbx-btn rbx-btn-green btn-full';
+        btn.onclick = () => { ov.classList.remove('show'); checkAch(); nextTerm(); };
+        showXpPopup('+' + xpGain + ' XP');
+        if (state.streak === 5) { const el = document.createElement('div'); el.className = 'rbx-streak-flash'; el.textContent = '🔥 ON FIRE! 🔥'; document.body.appendChild(el); setTimeout(() => el.remove(), 900); }
+        state.progress[`${state.currentForm}-${state.currentBab}`].done = state.currentTermIndex + 1;
+        saveData();
+      } else {
+        hdr.className = 'rbx-feedback-header wrong-header'; emoji.textContent = isTimeUp ? '⏰' : '😅'; title.textContent = isTimeUp ? 'Masa Habis!' : 'Salah!';
+        btn.className = 'rbx-btn rbx-btn-red btn-full';
+        if (forceNext) {
+          cbox.style.display = 'block'; ctext.textContent = term.def;
+          msg.textContent = 'Tiada nyawa lagi! Ini jawapan betul.'; btn.textContent = 'Cuba Semula 🔄'; btn.onclick = () => { ov.classList.remove('show'); restartBab() };
+        } else {
+          cbox.style.display = 'none';
+          msg.textContent = state.lives + ' nyawa berbaki. Fikir balik! 💪'; btn.textContent = 'Cuba Lagi ↩'; btn.onclick = () => { ov.classList.remove('show'); clearAnswer(); startTimer(); };
+        }
+      }
+      ov.classList.add('show');
+    }
+
+    function checkAch() {
+      if (Object.keys(state.completedBabs).length >= 1 && !state.achievements['firstBlood']) { state.achievements['firstBlood'] = true; achQueue.push(ACHIEVEMENTS.firstBlood); }
+      if (state.streak >= 5 && !state.achievements['onFire']) { state.achievements['onFire'] = true; achQueue.push(ACHIEVEMENTS.onFire); }
+    }
+    function showNextAchievement() { if (!achQueue.length) return; const a = achQueue.shift(); document.getElementById('ach-icon').textContent = a.icon; document.getElementById('ach-title').textContent = a.title; document.getElementById('ach-desc').textContent = a.desc; document.getElementById('achievement-overlay').classList.add('show'); spawnConfetti(); }
+    function closeAchievement() { document.getElementById('achievement-overlay').classList.remove('show'); setTimeout(() => { if (achQueue.length) showNextAchievement(); }, 300); }
+
+    function nextTerm() { document.getElementById('feedback-overlay').classList.remove('show'); state.currentTermIndex++; state.lives = 3; renderLives(); renderProgress(); loadTerm(); if (achQueue.length) setTimeout(showNextAchievement, 400); }
+    function restartBab() { startBab(state.currentBab); }
+    function completeBab() {
+      stopTimer(); const key = `${state.currentForm}-${state.currentBab}`; state.completedBabs[key] = true; state.xp += 10;
+      if (state.currentBabPerfect && !state.achievements['perfectBab']) { state.achievements['perfectBab'] = true; achQueue.push(ACHIEVEMENTS.perfectBab); }
+      checkAch(); saveData();
+      const bab = DATA[state.currentForm][state.currentBab];
+      const cnt = Object.keys(state.completedBabs).filter(k => k.startsWith(state.currentForm + '-')).length;
+      document.getElementById('stat-terms').textContent = bab.terms.length;
+      document.getElementById('stat-streak').textContent = state.streak + '🔥';
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('stat-babs').textContent = cnt;
+      document.getElementById('complete-subtitle').textContent = `Tahniah! Kamu hafal semua ${bab.terms.length} definisi dalam Bab ${state.currentBab}.`;
+      showScreen('complete'); spawnConfetti(); if (achQueue.length) setTimeout(showNextAchievement, 1000);
+    }
+    function confirmQuit() { if (confirm('Keluar dari bab ini?')) { stopTimer(); saveData(); showScreen('select'); } }
+
+    // LEADERBOARD — realtime
+    let lbCurrentTab = 'all';
+    let teacherUnlocked = false;
+
+    // ⚠️ TUKAR PIN CIKGU DI SINI
+    const TEACHER_PIN = '1234';
+
+    function startLbRefresh() {
+      renderLeaderboard();
+      lbRefreshInterval = setInterval(renderLeaderboard, 10000);
+    }
+
+    async function renderLeaderboard() {
+      const dot = document.getElementById('realtime-dot');
+      const data = await sbGet('players', '?select=*&order=xp.desc');
+      if (!data) { dot.className = 'realtime-dot offline'; dot.textContent = 'OFFLINE'; return; }
+      dot.className = 'realtime-dot'; dot.textContent = 'LIVE';
+      renderLbAll(data);
+    }
+
+    function renderLbAll(players) {
+      const c = document.getElementById('lb-ranking-view');
+      if (!players || !players.length) { c.innerHTML = '<div class="empty-state"><div class="empty-icon">🏆</div><p>Tiada data lagi.</p></div>'; return; }
+      const medals = ['🥇', '🥈', '🥉'];
+      const sorted = [...players].sort((a, b) => (b.xp || 0) - (a.xp || 0));
+      let html = '<div class="rbx-class-group">';
+      sorted.forEach((p, i) => {
+        const r = i + 1, cls = r === 1 ? 'top1' : r === 2 ? 'top2' : r === 3 ? 'top3' : '';
+        const done = Object.keys(p.completed_babs || {}).length;
+        const isMe = state.player && p.matrik === state.player.matrik;
+        html += `<div class="rbx-lb-item ${cls}" style="margin-bottom:8px;${isMe ? 'border:2px solid var(--rbx-yellow);' : ''}">
+      <div class="rbx-lb-rank-col">${r <= 3 ? medals[r - 1] : r}</div>
+      <div class="rbx-lb-info" style="display:flex;align-items:center;gap:8px;">
+        <canvas id="lbc-${p.matrik.replace(/[^a-z0-9]/gi, '')}" width="24" height="24" style="image-rendering:pixelated;border-radius:4px;border:2px solid #ddd;flex-shrink:0;"></canvas>
+        <div>
+          <div class="rbx-lb-name">${p.name}${isMe ? ' <span style="background:var(--rbx-yellow);color:#000;border-radius:4px;padding:1px 5px;font-size:10px;">KAMU</span>' : ''}</div>
+          <div class="rbx-lb-sub">${p.kelas || '-'} • ${done} bab ✅</div>
+        </div>
+      </div>
+      <div class="rbx-lb-right"><div class="rbx-lb-xp">${p.xp || 0}</div><div class="rbx-lb-xp-lbl">XP</div><div class="rbx-lb-streak">🔥${p.streak || 0}</div></div>
+    </div>`;
+      });
+      html += '</div>';
+      c.innerHTML = html;
+      setTimeout(() => {
+        sorted.forEach(p => { const cv = document.getElementById(`lbc-${p.matrik.replace(/[^a-z0-9]/gi, '')}`); if (cv) drawChar(cv, p.char || 'wizard', 3); });
+      }, 50);
+    }
+
+    function checkTeacherPin() {
+      const pin = document.getElementById('teacher-pin-input').value;
+      if (pin === TEACHER_PIN) {
+        teacherUnlocked = true;
+        document.getElementById('teacher-pin-overlay').classList.remove('show');
+        document.getElementById('teacher-pin-input').value = '';
+        switchLbTab('teacher');
+      } else {
+        showToast('❌ PIN salah! Cuba lagi.');
+        document.getElementById('teacher-pin-input').value = '';
+      }
+    }
+    function closeTeacherPin() {
+      document.getElementById('teacher-pin-overlay').classList.remove('show');
+      document.getElementById('teacher-pin-input').value = '';
+    }
+
+    function goBackFromLB() { if (state.player) showScreen('select'); else showScreen('splash'); }
+
+    // EFFECTS
+    function showXpPopup(text) { const el = document.createElement('div'); el.className = 'rbx-xp-popup'; el.textContent = text; el.style.left = (Math.random() * 60 + 20) + '%'; el.style.top = '30%'; document.body.appendChild(el); setTimeout(() => el.remove(), 1200); }
+    function spawnConfetti() { const colors = ['#e8113a', '#ffcc00', '#0066ff', '#39d353', '#f87171', '#cc44ff']; for (let i = 0; i < 60; i++) { const el = document.createElement('div'); el.className = 'rbx-confetti'; el.style.left = Math.random() * 100 + 'vw'; el.style.top = '-20px'; el.style.background = colors[Math.floor(Math.random() * colors.length)]; el.style.width = (Math.random() * 10 + 6) + 'px'; el.style.height = (Math.random() * 10 + 6) + 'px'; el.style.borderRadius = Math.random() > .5 ? '50%' : '2px'; el.style.animationDuration = (Math.random() * 2 + 2) + 's'; el.style.animationDelay = Math.random() + 's'; document.body.appendChild(el); setTimeout(() => el.remove(), 4000); } }
+
+    // INTRO ANIMATION
+    function runIntro() {
+      const logo = document.getElementById('intro-logo');
+      const title = document.getElementById('intro-title');
+      const sub = document.getElementById('intro-sub');
+      const tagline = document.getElementById('intro-tagline');
+      const dots = document.getElementById('intro-dots');
+      setTimeout(() => logo && logo.classList.add('show'), 100);
+      setTimeout(() => title && title.classList.add('show'), 350);
+      setTimeout(() => sub && sub.classList.add('show'), 600);
+      setTimeout(() => tagline && tagline.classList.add('show'), 850);
+      setTimeout(() => dots && dots.classList.add('show'), 1100);
+      // Auto go to splash after 6s (or auto-login if saved)
+      setTimeout(async () => {
+        const saved = localStorage.getItem('pf_saved_matrik');
+        if (saved) {
+          const data = await sbGet('players', `?matrik=eq.${encodeURIComponent(saved)}&select=*`);
+          if (data && data.length > 0) {
+            const p = data[0];
+            state.player = { name: p.name, matrik: p.matrik, form: p.form, kelas: p.kelas, char: p.char || 'wizard', type: p.type, unlocked: p.unlocked };
+            state.xp = p.xp || 0; state.streak = p.streak || 0; state.completedBabs = p.completed_babs || {};
+            state.progress = p.progress || {}; state.achievements = p.achievements || {}; state.currentForm = p.form;
+            showScreen('select');
+            return;
+          }
+        }
+        const intro = document.getElementById('screen-intro');
+        if (intro) { intro.style.opacity = '0'; intro.style.transition = 'opacity .4s ease'; }
+        setTimeout(() => showScreen('splash'), 400);
+      }, 5600);
+    }
+    // Run on load
+    window.addEventListener('DOMContentLoaded', () => runIntro());
+
+    // PWA
+    const mf = { name: "Pintar Fizik", short_name: "PintarFizik", start_url: ".", display: "standalone", background_color: "#c0392b", theme_color: "#e8113a", icons: [{ src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23ffcc00'/><text y='.9em' font-size='80' x='10'>⚡</text></svg>", sizes: "192x192", type: "image/svg+xml" }] };
+    const bl = new Blob([JSON.stringify(mf)], { type: 'application/json' }); document.getElementById('manifest-link').href = URL.createObjectURL(bl);
+  </script>
+</body>
+
+</html>
